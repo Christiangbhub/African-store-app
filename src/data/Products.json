@@ -1,0 +1,460 @@
+[
+  {
+    "id": 1,
+    "name": "Garri",
+    "type": "Produce",
+    "availability": "In stock",
+    "price": 12.99,
+    "image_url": "https://eatwellabi.com/wp-content/uploads/2022/06/Garri-2.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Rice",
+    "type": "Grain",
+    "availability": "Out of stock",
+    "price": 15.99,
+    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRWqFlaAf-_D-hsal-X056Mjoijms1c6RLYmvwq9U4Px0YZLVYqIi4XmE&s=10"
+  },
+  {
+    "id": 3,
+    "name": "Beans",
+    "type": "Produce",
+    "availability": "In stock",
+    "price": 52.75,
+    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV2kg16jv9EdJJEAuqpQEg817nearo3OYW3K65QKwx1ZiuQgLCxs3CgUQ&s=10"
+  },
+  {
+    "id": 4,
+    "name": "Okra",
+    "type": "Produce",
+    "availability": "Out of stock",
+    "price": 5.65,
+    "image_url": "https://live.staticflickr.com/92/278021271_66971f01cc_b.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Yellow Garri",
+    "type": "Grain",
+    "availability": "In stock",
+    "price": 13.99,
+    "image_url": "https://julesafrimarket.com/cdn/shop/products/Screenshot_20210719-175350_Chrome.jpg?v=1629968456"
+  },
+  {
+    "id": 6,
+    "name": "Ofada Rice",
+    "type": "Grain",
+    "availability": "In stock",
+    "price": 18.5,
+    "image_url": "https://hellotasty.app/cdn/shop/files/Ofada-Rice.jpg?v=1764674842"
+  },
+  {
+    "id": 7,
+    "name": "Honey Beans",
+    "type": "Legume",
+    "availability": "Out of stock",
+    "price": 24.99,
+    "image_url": "https://m.media-amazon.com/images/I/51rK19GxVrS._SL600_.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Yam",
+    "type": "Produce",
+    "availability": "In stock",
+    "price": 12.75,
+    "image_url": "https://abgpaulas.com/img/yam/yam.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Green Plantain",
+    "type": "Produce",
+    "availability": "In stock",
+    "price": 8.99,
+    "image_url": "https://indospice.de/cdn/shop/files/GREENPLANTAIN.png?v=1768601934&width=400"
+  },
+  {
+    "id": 10,
+    "name": "Semolina",
+    "type": "Grain",
+    "availability": "In stock",
+    "price": 11.5,
+    "image_url": "https://cdn.shopify.com/s/files/1/0561/3553/files/3_65408371-e978-42d6-bc37-d1730574f177.jpg?v=1653960227"
+  },
+  {
+    "id": 11,
+    "name": "Groundnut Oil",
+    "type": "Oil",
+    "availability": "In stock",
+    "price": 16.99,
+    "image_url": "https://happifarms.in/cdn/shop/files/GroundnutOil_A_V1.webp?v=1774950598&width=370+370w"
+  },
+  {
+    "id": 12,
+    "name": "Palm Oil",
+    "type": "Oil",
+    "availability": "In stock",
+    "price": 14.99,
+    "image_url": "https://www.truepalmoil.com/cdn/shop/collections/True_Palm_Oil_005.jpg?v=1699954396"
+  },
+  {
+    "id": 13,
+    "name": "Yam Flour",
+    "type": "Flour",
+    "availability": "In stock",
+    "price": 15.75,
+    "image_url": "https://cdn.shopify.com/s/files/1/0664/7034/6966/files/81L-t-6hlBL._SL1500_2048x2048.png?v=1661731860"
+  },
+  {
+    "id": 14,
+    "name": "Cassava Flour",
+    "type": "Flour",
+    "availability": "Out of stock",
+    "price": 12.5,
+    "image_url": "https://static.wixstatic.com/media/97db43_7564b16d79fd421cac57be5cb34b57ed~mv2.jpg/v1/fit/w_616%2Ch_617%2Cq_90%2Cenc_avif%2Cquality_auto/97db43_7564b16d79fd421cac57be5cb34b57ed~mv2.jpg"
+  },
+  {
+    "id": 15,
+    "name": "White Garri",
+    "type": "Grain",
+    "availability": "In stock",
+    "price": 12.99,
+    "image_url": "https://eatwellabi.com/wp-content/uploads/2022/06/Garri-2.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Brown Beans",
+    "type": "Legume",
+    "availability": "In stock",
+    "price": 19.99,
+    "image_url": "https://static.wixstatic.com/media/97db43_7564b16d79fd421cac57be5cb34b57ed~mv2.jpg/v1/fit/w_616%2Ch_617%2Cq_90%2Cenc_avif%2Cquality_auto/97db43_7564b16d79fd421cac57be5cb34b57ed~mv2.jpg"
+  },
+  {
+    "id": 17,
+    "name": "White Beans",
+    "type": "Legume",
+    "availability": "In stock",
+    "price": 18.5,
+    "image_url": "https://m.media-amazon.com/images/I/51rK19GxVrS._SL600_.jpg"
+  },
+  {
+    "id": 18,
+    "name": "Millet",
+    "type": "Grain",
+    "availability": "In stock",
+    "price": 9.99,
+    "image_url": "https://dearanns.com/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-01-at-4.07.10-PM.jpeg"
+  },
+  {
+    "id": 19,
+    "name": "Maize",
+    "type": "Grain",
+    "availability": "In stock",
+    "price": 8.75,
+    "image_url": "https://dearanns.com/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-01-at-4.07.10-PM.jpeg"
+  },
+  {
+    "id": 20,
+    "name": "Guinea Corn",
+    "type": "Grain",
+    "availability": "Out of stock",
+    "price": 10.5,
+    "image_url": "https://static.wixstatic.com/media/97db43_7564b16d79fd421cac57be5cb34b57ed~mv2.jpg/v1/fit/w_616%2Ch_617%2Cq_90%2Cenc_avif%2Cquality_auto/97db43_7564b16d79fd421cac57be5cb34b57ed~mv2.jpg"
+  },
+  {
+    "id": 21,
+    "name": "Egusi",
+    "type": "Seed",
+    "availability": "In stock",
+    "price": 22.99,
+    "image_url": "https://www.oluolufoods.com/cdn/shop/collections/image_2024_06_04T15_30_34_840Z.png?v=1718373276"
+  },
+  {
+    "id": 22,
+    "name": "Ogbono",
+    "type": "Seed",
+    "availability": "In stock",
+    "price": 21.5,
+    "image_url": "https://www.oluolufoods.com/cdn/shop/collections/image_2024_06_04T15_30_34_840Z.png?v=1718373276"
+  },
+  {
+    "id": 23,
+    "name": "Crayfish",
+    "type": "Seafood",
+    "availability": "In stock",
+    "price": 17.99,
+    "image_url": "https://cdn.shopify.com/s/files/1/0807/4903/5848/files/African_Pantry_Essentials.jpg?v=1769820520"
+  },
+  {
+    "id": 24,
+    "name": "Stockfish",
+    "type": "Seafood",
+    "availability": "In stock",
+    "price": 29.99,
+    "image_url": "https://cdn.shopify.com/s/files/1/0807/4903/5848/files/African_Pantry_Essentials.jpg?v=1769820520"
+  },
+  {
+    "id": 25,
+    "name": "Dried Fish",
+    "type": "Seafood",
+    "availability": "Out of stock",
+    "price": 18.75,
+    "image_url": "https://cdn.shopify.com/s/files/1/0807/4903/5848/files/African_Pantry_Essentials.jpg?v=1769820520"
+  },
+  {
+    "id": 26,
+    "name": "Smoked Fish",
+    "type": "Seafood",
+    "availability": "In stock",
+    "price": 23.5,
+    "image_url": "https://cdn.shopify.com/s/files/1/0807/4903/5848/files/African_Pantry_Essentials.jpg?v=1769820520"
+  },
+  {
+    "id": 27,
+    "name": "Dried Shrimp",
+    "type": "Seafood",
+    "availability": "In stock",
+    "price": 14.99,
+    "image_url": "https://cdn.shopify.com/s/files/1/0807/4903/5848/files/African_Pantry_Essentials.jpg?v=1769820520"
+  },
+  {
+    "id": 28,
+    "name": "Bitter Leaf",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 7.5,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 29,
+    "name": "Ugu Leaves",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 6.99,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 30,
+    "name": "Spinach",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 5.5,
+    "image_url": "https://www.gettyimages.com/"
+  },
+  {
+    "id": 31,
+    "name": "Waterleaf",
+    "type": "Vegetable",
+    "availability": "Out of stock",
+    "price": 6.75,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 32,
+    "name": "Okra",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 5.65,
+    "image_url": "https://live.staticflickr.com/92/278021271_66971f01cc_b.jpg"
+  },
+  {
+    "id": 33,
+    "name": "Tomatoes",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 6.99,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 34,
+    "name": "Red Bell Pepper",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 7.25,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 35,
+    "name": "Scotch Bonnet Pepper",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 8.5,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 36,
+    "name": "Onions",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 4.99,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 37,
+    "name": "Ginger",
+    "type": "Spice",
+    "availability": "In stock",
+    "price": 5.75,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 38,
+    "name": "Garlic",
+    "type": "Spice",
+    "availability": "In stock",
+    "price": 4.5,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 39,
+    "name": "Garden Eggs",
+    "type": "Vegetable",
+    "availability": "Out of stock",
+    "price": 9.99,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 40,
+    "name": "Cucumber",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 3.99,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 41,
+    "name": "Carrots",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 4.25,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 42,
+    "name": "Cabbage",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 5.25,
+    "image_url": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_vegetables.jpg"
+  },
+  {
+    "id": 43,
+    "name": "Banana",
+    "type": "Fruit",
+    "availability": "In stock",
+    "price": 4.99,
+    "image_url": "https://static.wixstatic.com/media/f10682_8d31e393437649bf91b32de4a5c71d16~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/f10682_8d31e393437649bf91b32de4a5c71d16~mv2.jpg"
+  },
+  {
+    "id": 44,
+    "name": "Mango",
+    "type": "Fruit",
+    "availability": "In stock",
+    "price": 6.99,
+    "image_url": "https://static.wixstatic.com/media/f10682_8d31e393437649bf91b32de4a5c71d16~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/f10682_8d31e393437649bf91b32de4a5c71d16~mv2.jpg"
+  },
+  {
+    "id": 45,
+    "name": "Orange",
+    "type": "Fruit",
+    "availability": "In stock",
+    "price": 5.5,
+    "image_url": "https://eatwellabi.com/wp-content/uploads/2022/06/Garri-2.jpg"
+  },
+
+  {
+    "id": 2,
+    "name": "Rice",
+    "type": "Grain",
+    "availability": "Out of stock",
+    "price": 15.99,
+    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRWqFlaAf-_D-hsal-X056Mjoijms1c6RLYmvwq9U4Px0YZLVYqIi4XmE&s=10"
+  },
+  {
+    "id": 3,
+    "name": "Beans",
+    "type": "Produce",
+    "availability": "In stock",
+    "price": 52.75,
+    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV2kg16jv9EdJJEAuqpQEg817nearo3OYW3K65QKwx1ZiuQgLCxs3CgUQ&s=10"
+  },
+  {
+    "id": 4,
+    "name": "Okra",
+    "type": "Produce",
+    "availability": "Out of stock",
+    "price": 5.65,
+    "image_url": "https://live.staticflickr.com/92/278021271_66971f01cc_b.jpg"
+  },
+
+  {
+    "id": 46,
+    "name": "Pawpaw",
+    "type": "Fruit",
+    "availability": "Out of stock",
+    "price": 7.99,
+    "image_url": "https://static.wixstatic.com/media/f10682_8d31e393437649bf91b32de4a5c71d16~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/f10682_8d31e393437649bf91b32de4a5c71d16~mv2.jpg"
+  },
+  {
+    "id": 47,
+    "name": "Pineapple",
+    "type": "Fruit",
+    "availability": "In stock",
+    "price": 6.5,
+    "image_url": "https://static.wixstatic.com/media/f10682_8d31e393437649bf91b32de4a5c71d16~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/f10682_8d31e393437649bf91b32de4a5c71d16~mv2.jpg"
+  },
+  {
+    "id": 48,
+    "name": "Watermelon",
+    "type": "Fruit",
+    "availability": "In stock",
+    "price": 8.99,
+    "image_url": "https://static.wixstatic.com/media/f10682_8d31e393437649bf91b32de4a5c71d16~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/f10682_8d31e393437649bf91b32de4a5c71d16~mv2.jpg"
+  },
+  {
+    "id": 49,
+    "name": "Coconut",
+    "type": "Fruit",
+    "availability": "In stock",
+    "price": 4.99,
+    "image_url": "https://static.wixstatic.com/media/f10682_8d31e393437649bf91b32de4a5c71d16~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/f10682_8d31e393437649bf91b32de4a5c71d16~mv2.jpg"
+  },
+  {
+    "id": 50,
+    "name": "Groundnuts",
+    "type": "Legume",
+    "availability": "In stock",
+    "price": 9.99,
+    "image_url": "https://happifarms.in/cdn/shop/files/GroundnutOil_A_V1.webp?v=1774950598&width=370+370w"
+  },
+  {
+    "id": 51,
+    "name": "Melon Seeds",
+    "type": "Seed",
+    "availability": "In stock",
+    "price": 19.5,
+    "image_url": "https://www.oluolufoods.com/cdn/shop/collections/image_2024_06_04T15_30_34_840Z.png?v=1718373276"
+  },
+  {
+    "id": 52,
+    "name": "Locust Beans (Iru)",
+    "type": "Seasoning",
+    "availability": "In stock",
+    "price": 8.75,
+    "image_url": "https://cdn.shopify.com/s/files/1/0481/8432/8356/t/12/assets/ad-seo-hero-nigerian-food-online.png?v=1779468675"
+  },
+  {
+    "id": 53,
+    "name": "Dried Catfish",
+    "type": "Seafood",
+    "availability": "Out of stock",
+    "price": 24.99,
+    "image_url": "https://cdn.shopify.com/s/files/1/0807/4903/5848/files/African_Pantry_Essentials.jpg?v=1769820520"
+  },
+  {
+    "id": 54,
+    "name": "Palm Kernel Oil",
+    "type": "Oil",
+    "availability": "In stock",
+    "price": 17.99,
+    "image_url": "https://www.truepalmoil.com/cdn/shop/collections/True_Palm_Oil_005.jpg?v=1699954396"
+  }
+]
