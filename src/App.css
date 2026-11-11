@@ -51,5 +51,37 @@ ul li {
 .productList {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
   background-color: rgb(30, 63, 46);
+}
+
+.btn {
+  background-color: white;
+  border: 1 px solid rgb(30, 63, 46);
+  height: 49px;
+  cursor: pointer;
+  margin: 10px 0;
+  width: 60%;
+  padding: 10px 5px;
+  font-size: 1em;
+}
+
+.cart_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.addBtn,
+.subtractBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background-color: black;
+  color: white;
+  width: 20%;
+  height: 50px;
 }
