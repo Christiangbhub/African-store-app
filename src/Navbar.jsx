@@ -1,4 +1,6 @@
-export function Navbar() {
+import cartIcon from "./assets/images/cart.svg";
+
+export function Navbar({ totalCartItems }) {
   return (
     <>
       <div className="navBar">
@@ -10,7 +12,10 @@ export function Navbar() {
             <div>Search</div>
           </li>
           <li>Login</li>
-          <li>Cart</li>
+          <li className="relative">
+            <img src={cartIcon} className="cartIcon" alt="cart-icon" />
+            <span className="cartItemNumber">{totalCartItems}</span>
+          </li>
         </ul>
       </div>
     </>

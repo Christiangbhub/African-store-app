@@ -1,12 +1,15 @@
 .navBar {
-  background-color: black;
-  color: white;
+  background-color: grey;
+  color: black;
 }
 
 .navBar ul {
   display: flex;
   gap: 30px;
   cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  height: 100px;
 }
 ul li {
   list-style-type: none;
@@ -67,6 +70,10 @@ ul li {
   font-size: 1em;
 }
 
+.fw {
+  width: 100%;
+}
+
 .cart_container {
   display: flex;
   justify-content: center;
@@ -84,4 +91,18 @@ ul li {
   color: white;
   width: 20%;
   height: 50px;
+}
+
+.cartIcon {
+  width: 100px;
+  height: auto;
+  color: white;
+}
+.relative {
+  position: relative;
+}
+.cartItemNumber {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
 }
