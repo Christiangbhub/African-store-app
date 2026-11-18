@@ -1,8 +1,9 @@
 import { useState } from "react";
 import "./App.css";
 import { Navbar } from "./Navbar";
-import { Products } from "./Products";
 import { Cart } from "./Cart";
+import { Products } from "./Products";
+import { Routes, Route } from "react-router-dom";
 
 function App() {
   const [total, setTotal] = useState(0);
@@ -12,13 +13,38 @@ function App() {
       <h1>Bima African store</h1>
       <Navbar totalCartItems={total}></Navbar>
 
-      <Products
+      {/* <Products
         onAdd={() => {
           setTotal(total + 1);
         }}
         onRemove={() => setTotal(total - 1)}
-      ></Products>
-      <Cart></Cart>
+      ></Products> */}
+
+      <Routes>
+        <Route path="/cart" element={<Cart />} />
+        <Route
+          path="/"
+          element={
+            <Products
+              onAdd={() => {
+                setTotal(total + 1);
+              }}
+              onRemove={() => setTotal(total - 1)}
+            />
+          }
+        />
+        <Route
+          path="/products"
+          element={
+            <Products
+              onAdd={() => {
+                setTotal(total + 1);
+              }}
+              onRemove={() => setTotal(total - 1)}
+            />
+          }
+        />
+      </Routes>
     </>
   );
 }
