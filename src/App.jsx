@@ -4,21 +4,23 @@ import { Navbar } from "./Navbar";
 import { Cart } from "./Cart";
 import { Products } from "./Products";
 import { Routes, Route } from "react-router-dom";
+import products from "./data/Products.json";
 
 function App() {
-  const [total, setTotal] = useState(0);
+  // const [total, setTotal] = useState(0);
+  const [cartCount, setCount] = useState([]);
+  console.log(cartCount);
+  function addToCart(id) {
+    setCount([...cartCount, { id: id, count: 1 }]);
+    cartCount.map((cart) => {
+      cart.id;
+    });
+  }
 
   return (
     <>
       <h1>Bima African store</h1>
-      <Navbar totalCartItems={total}></Navbar>
-
-      {/* <Products
-        onAdd={() => {
-          setTotal(total + 1);
-        }}
-        onRemove={() => setTotal(total - 1)}
-      ></Products> */}
+      <Navbar></Navbar>
 
       <Routes>
         <Route path="/cart" element={<Cart />} />
@@ -26,24 +28,22 @@ function App() {
           path="/"
           element={
             <Products
-              onAdd={() => {
-                setTotal(total + 1);
-              }}
-              onRemove={() => setTotal(total - 1)}
+              productList={products}
+              cartCount={cartCount}
+              addToCart={addToCart}
             />
           }
         />
-        <Route
+        {/* <Route
           path="/products"
           element={
             <Products
-              onAdd={() => {
-                setTotal(total + 1);
-              }}
-              onRemove={() => setTotal(total - 1)}
+              productList={products}
+              cartCount={cartCount}
+              addToCart={setCount(cartCount + 1)}
             />
           }
-        />
+        /> */}
       </Routes>
     </>
   );

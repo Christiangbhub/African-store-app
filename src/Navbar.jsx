@@ -1,7 +1,7 @@
 import cartIcon from "./assets/images/cart.svg";
 import { Link } from "react-router-dom";
 
-export function Navbar({ totalCartItems }) {
+export function Navbar() {
   return (
     <>
       <nav className="navBar">
@@ -20,7 +20,7 @@ export function Navbar({ totalCartItems }) {
           <li className="relative">
             <Link to="/cart">
               <img src={cartIcon} className="cartIcon" alt="cart-icon" />
-              <span className="cartItemNumber">{totalCartItems}</span>
+              <span className="cartItemNumber"></span>
             </Link>
           </li>
         </ul>
