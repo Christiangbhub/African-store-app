@@ -16,7 +16,7 @@ export function Navbar({ count }) {
           <li className="relative">
             <Link to="/cart">
               <img src={cartIcon} className="cartIcon" alt="cart-icon" />
-              <span className="cartItemNumber">{count}</span>
+              <span className="cartItemNumber">{count === 0 ? "" : count}</span>
             </Link>
           </li>
         </ul>

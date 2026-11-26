@@ -3,9 +3,7 @@ import { useState } from "react";
 function ProductBtn({ cartCount, id, setProductItems, productItems }) {
   const starterCount = productItems.find((item) => item.productId === id);
   const [count, setCount] = useState(starterCount ? starterCount.quantity : 0); //each product has their own count
-  // console.log(productItems);
 
-  console.log("count: ", count);
   const addToCartBtn = (
     <button className="btn fw" onClick={increment}>
       Add to cart
@@ -41,16 +39,13 @@ function ProductBtn({ cartCount, id, setProductItems, productItems }) {
     productDetailSubtract();
   }
   function productDetailAdd() {
-    // console.log(productItems);
     const existingProduct = productItems.find((item) => item.productId === id);
-    // console.log(id);
 
     const product = {
       productId: id,
       quantity: count + 1,
     };
 
-    // console.log("existing", existingProduct);
     if (existingProduct !== undefined) {
       existingProduct.quantity += 1;
     } else {
@@ -61,16 +56,13 @@ function ProductBtn({ cartCount, id, setProductItems, productItems }) {
   }
 
   function productDetailSubtract() {
-    console.log(productItems);
     const existingProduct = productItems.find((item) => item.productId === id);
-    console.log(id);
 
     const product = {
       productId: id,
       quantity: count - 1,
     };
 
-    // console.log("existing", existingProduct);
     if (existingProduct !== undefined) {
       existingProduct.quantity -= 1;
     } else {

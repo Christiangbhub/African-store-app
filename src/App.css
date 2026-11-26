@@ -24,6 +24,7 @@ ul li {
   padding: 20px;
 }
 .products img {
+  margin: 5px 0;
   max-width: 100%;
   height: auto;
   object-fit: cover;
@@ -112,4 +113,24 @@ ul li {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.deleteItem {
+  background-color: red;
+  padding: 5px;
+  cursor: pointer;
+  height: 10px;
+  width: 10px;
+  border-radius: 100%;
+}
+
+.grid_container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+}
+
+.left,
+.right {
+  background-color: white;
+  box-shadow: 2px 2px 2px black;
 }
