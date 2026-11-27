@@ -129,8 +129,8 @@ ul li {
   grid-template-columns: 2fr 1fr;
 }
 
-.left,
-.right {
+.left_item {
+  width: fit-content;
   background-color: white;
   box-shadow: 2px 2px 2px black;
 }

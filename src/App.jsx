@@ -9,7 +9,6 @@ import products from "./data/Products.json"; //data model
 function App() {
   const [productsInCart, setProductsInCart] = useState([]);
   const [cartCount, setCartCount] = useState(0);
-  const [totalCartPrice, setTotalCartPrice] = useState(0);
 
   return (
     <>
@@ -25,8 +24,6 @@ function App() {
               products={products}
               count={cartCount}
               setCount={setCartCount}
-              setPrice={setTotalCartPrice}
-              showPrice={totalCartPrice}
             />
           }
         />
