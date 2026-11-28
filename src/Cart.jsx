@@ -66,8 +66,6 @@ export function Cart({ cartItems, products, count, setCount }) {
   };
 
   const display = items.map((item) => {
-    const total = (item.price * cartQuantity(item.id)).toFixed(2);
-
     if (cartQuantity(item.id) === 0) {
       return;
     }
@@ -107,7 +105,7 @@ export function Cart({ cartItems, products, count, setCount }) {
       <div className="grid_container">
         <div className="left">{display}</div>
         <div className="right">
-          <p>Subtotal:{total}</p>
+          <p>Subtotal:{total.toFixed(2)}</p>
           <button>Checkout</button>
         </div>
       </div>

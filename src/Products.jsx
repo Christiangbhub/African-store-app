@@ -73,31 +73,73 @@ function ProductBtn({ cartCount, id, setProductItems, productItems }) {
   }
 }
 
-export function Products({ products, onAdd, updateCart, cart }) {
-  const productList = products.map((product) => (
-    <ul>
-      <li key={product.id}>
-        <div className="products">
-          <img src={product.image_url} alt="produce" />
-          <h2>{product.name}</h2>
-          <p>{product.type}</p>
-          <p>{product.availability}</p>
-          <p>
-            <strong>${product.price}</strong>
-          </p>
-          <ProductBtn
-            cartCount={onAdd}
-            id={product.id}
-            setProductItems={updateCart}
-            productItems={cart}
-          ></ProductBtn>
-        </div>
-      </li>
-    </ul>
-  ));
+export function Products({
+  products,
+  onAdd,
+  updateCart,
+  cart,
+  search,
+  setSearch,
+}) {
+  //write logic to update the products list if search is not empty
+  if (search !== "") {
+    console.log(search);
+    const userSearchProductList = products.filter((product) =>
+      product.name.toLowerCase().includes(search.toLowerCase()),
+    );
+    console.log(userSearchProductList);
+    if (
+      userSearchProductList === undefined ||
+      userSearchProductList.length === 0
+    ) {
+      return <p>Product not found</p>;
+    }
+
+    return userSearchProductList.map((product) => (
+      <ul>
+        <li key={product.id}>
+          <div className="products">
+            <img src={product.image_url} alt="produce" />
+            <h2>{product.name}</h2>
+            <p>{product.type}</p>
+            <p>{product.availability}</p>
+            <p>
+              <strong>${product.price}</strong>
+            </p>
+            <ProductBtn
+              cartCount={onAdd}
+              id={product.id}
+              setProductItems={updateCart}
+              productItems={cart}
+            ></ProductBtn>
+          </div>
+        </li>
+      </ul>
+    ));
+  }
   return (
-    <>
-      <div className="productList">{productList}</div>
-    </>
+    <div className="productList">
+      {products.map((product) => (
+        <ul>
+          <li key={product.id}>
+            <div className="products">
+              <img src={product.image_url} alt="produce" />
+              <h2>{product.name}</h2>
+              <p>{product.type}</p>
+              <p>{product.availability}</p>
+              <p>
+                <strong>${product.price}</strong>
+              </p>
+              <ProductBtn
+                cartCount={onAdd}
+                id={product.id}
+                setProductItems={updateCart}
+                productItems={cart}
+              ></ProductBtn>
+            </div>
+          </li>
+        </ul>
+      ))}
+    </div>
   );
 }

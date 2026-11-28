@@ -9,11 +9,12 @@ import products from "./data/Products.json"; //data model
 function App() {
   const [productsInCart, setProductsInCart] = useState([]);
   const [cartCount, setCartCount] = useState(0);
+  const [userSearch, setUserSearch] = useState("");
 
   return (
     <>
       <h1>Bima African store</h1>
-      <Navbar count={cartCount}></Navbar>
+      <Navbar count={cartCount} setSearch={setUserSearch}></Navbar>
 
       <Routes>
         <Route
@@ -36,6 +37,8 @@ function App() {
               countValue={cartCount}
               updateCart={setProductsInCart}
               cart={productsInCart}
+              search={userSearch}
+              setSearch={setUserSearch}
             />
           }
         />
