@@ -73,14 +73,7 @@ function ProductBtn({ cartCount, id, setProductItems, productItems }) {
   }
 }
 
-export function Products({
-  products,
-  onAdd,
-  updateCart,
-  cart,
-  search,
-  setSearch,
-}) {
+export function Products({ products, onAdd, updateCart, cart, search }) {
   //write logic to update the products list if search is not empty
   if (search !== "") {
     console.log(search);

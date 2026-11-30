@@ -1,136 +1,38 @@
+/* mobile first */
+/* styles for mobile */
+
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Archivo", sans-serif;
+}
 .navBar {
-  background-color: grey;
-  color: black;
+  background-color: red;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
 }
 
 .navBar ul {
   display: flex;
-  gap: 30px;
-  cursor: pointer;
-  justify-content: center;
-  align-items: center;
-  height: 100px;
-}
-ul li {
   list-style-type: none;
-}
-
-.products {
-  position: relative;
-  background-color: white;
-  width: 300px;
-  margin: 20px 0;
-  border-radius: 20px;
-  padding: 20px;
-}
-.products img {
-  margin: 5px 0;
-  max-width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-.tag {
-  background-color: red;
-  color: white;
-  text-align: center;
-  width: 150px;
-  text-transform: uppercase;
-  position: absolute;
-  top: -10px;
-  padding: 5px;
-  border: 2px solid white;
-}
-
-.stock {
-  background-color: green;
-  border: 2px solid white;
-  color: white;
-  text-transform: uppercase;
-  position: absolute;
-  top: -10px;
-  padding: 5px;
-}
-
-.productList {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  padding: 10px;
-  background-color: rgb(30, 63, 46);
-}
-
-.btn {
-  background-color: white;
-  border: 1 px solid rgb(30, 63, 46);
-  height: 49px;
-  cursor: pointer;
-  margin: 10px 0;
-  width: 60%;
-  padding: 10px 5px;
-  font-size: 1em;
-}
-
-.fw {
+  gap: 20px;
   width: 100%;
-  text-align: center;
 }
 
-.cart_container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
+.navBar ul li a {
+  color: black;
+  text-decoration: none;
 }
 
-.addBtn,
-.subtractBtn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  background-color: black;
-  color: white;
-  width: 20%;
-  height: 50px;
+.mobile-hide {
+  display: none;
 }
-
-.cartIcon {
-  width: 100px;
-  height: auto;
-  color: white;
-}
-.relative {
-  position: relative;
-}
-.cartItemNumber {
-  position: absolute;
-  left: 50%;
-  bottom: 50%;
-}
-
-.flex {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.deleteItem {
-  background-color: red;
-  padding: 5px;
-  cursor: pointer;
-  height: 10px;
-  width: 10px;
-  border-radius: 100%;
-}
-
-.grid_container {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-}
-
-.left_item {
-  width: fit-content;
-  background-color: white;
-  box-shadow: 2px 2px 2px black;
+.searchBox {
+  width: 80%;
 }

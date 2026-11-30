@@ -1,6 +1,6 @@
 import { use, useState } from "react";
 
-export function Cart({ cartItems, products, count, setCount }) {
+export function Cart({ cartItems, products, count, setCount, setInputStatus }) {
   function CartMenu({ id, quantity, setCount }) {
     //function to find cartQuantity
 

@@ -10,11 +10,16 @@ function App() {
   const [productsInCart, setProductsInCart] = useState([]);
   const [cartCount, setCartCount] = useState(0);
   const [userSearch, setUserSearch] = useState("");
+  const [hideInput, setHideInput] = useState(false);
 
   return (
     <>
-      <h1>Bima African store</h1>
-      <Navbar count={cartCount} setSearch={setUserSearch}></Navbar>
+      <Navbar
+        count={cartCount}
+        search={userSearch}
+        setSearch={setUserSearch}
+        inputStatus={hideInput}
+      ></Navbar>
 
       <Routes>
         <Route
@@ -25,6 +30,8 @@ function App() {
               products={products}
               count={cartCount}
               setCount={setCartCount}
+              setSearch={setUserSearch}
+              setInputStatus={setHideInput}
             />
           }
         />
@@ -38,7 +45,6 @@ function App() {
               updateCart={setProductsInCart}
               cart={productsInCart}
               search={userSearch}
-              setSearch={setUserSearch}
             />
           }
         />
