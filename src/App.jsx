@@ -12,6 +12,14 @@ function App() {
   const [userSearch, setUserSearch] = useState("");
   const [hideInput, setHideInput] = useState(false);
 
+  function Home() {
+    return (
+      <>
+        <h1>Welcome to Bima foods</h1>
+      </>
+    );
+  }
+
   return (
     <>
       <Navbar
@@ -35,8 +43,9 @@ function App() {
             />
           }
         />
+        <Route path="/" element={<Home></Home>} />
         <Route
-          path="/"
+          path="/products"
           element={
             <Products
               products={products}
@@ -45,6 +54,7 @@ function App() {
               updateCart={setProductsInCart}
               cart={productsInCart}
               search={userSearch}
+              setSearch={setUserSearch}
             />
           }
         />

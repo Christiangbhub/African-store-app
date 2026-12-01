@@ -1,25 +1,41 @@
 import { useState } from "react";
-
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardActions from "@mui/material/CardActions";
+import CardContent from "@mui/material/CardContent";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import CardMedia from "@mui/material/CardMedia";
 function ProductBtn({ cartCount, id, setProductItems, productItems }) {
   const starterCount = productItems.find((item) => item.productId === id);
   const [count, setCount] = useState(starterCount ? starterCount.quantity : 0); //each product has their own count
 
   const addToCartBtn = (
-    <button className="btn fw" onClick={increment}>
-      Add to cart
-    </button>
+    <Button variant="contained" onClick={increment}>
+      <Typography>Add to cart</Typography>
+    </Button>
   );
 
   const fullCartBtn = (
-    <div className="flex">
-      <button onClick={decrement} className="btn subtractBtn">
+    <Box sx={{ display: { xs: "flex" } }} className="fw">
+      <Button
+        variant="contained"
+        size="small"
+        onClick={decrement}
+        className="btn subtractBtn"
+      >
         -
-      </button>
-      <span className="fw">{count}</span>
-      <button onClick={increment} className="btn addBtn">
+      </Button>
+      <Typography>{count}</Typography>
+      <Button
+        variant="contained"
+        size="small"
+        onClick={increment}
+        className="btn addBtn"
+      >
         +
-      </button>
-    </div>
+      </Button>
+    </Box>
   );
 
   if (count === 0) {
@@ -73,7 +89,14 @@ function ProductBtn({ cartCount, id, setProductItems, productItems }) {
   }
 }
 
-export function Products({ products, onAdd, updateCart, cart, search }) {
+export function Products({
+  products,
+  onAdd,
+  updateCart,
+  cart,
+  search,
+  setSearch,
+}) {
   //write logic to update the products list if search is not empty
   if (search !== "") {
     console.log(search);
@@ -81,6 +104,7 @@ export function Products({ products, onAdd, updateCart, cart, search }) {
       product.name.toLowerCase().includes(search.toLowerCase()),
     );
     console.log(userSearchProductList);
+
     if (
       userSearchProductList === undefined ||
       userSearchProductList.length === 0
@@ -89,50 +113,49 @@ export function Products({ products, onAdd, updateCart, cart, search }) {
     }
 
     return userSearchProductList.map((product) => (
-      <ul>
-        <li key={product.id}>
-          <div className="products">
-            <img src={product.image_url} alt="produce" />
-            <h2>{product.name}</h2>
-            <p>{product.type}</p>
-            <p>{product.availability}</p>
-            <p>
-              <strong>${product.price}</strong>
-            </p>
+      <Card className="products" sx={{ maxWidth: 500, my: 5 }}>
+        <CardMedia
+          sx={{ height: 200 }}
+          image={product.image_url}
+          title={product.name}
+        />
+        <Typography>{product.name}</Typography>
+        <Typography>{product.type}</Typography>
+        <Typography>{product.availability}</Typography>
+        <Typography>{product.price}</Typography>
+        <ProductBtn
+          cartCount={onAdd}
+          id={product.id}
+          setProductItems={updateCart}
+          productItems={cart}
+        ></ProductBtn>
+      </Card>
+    ));
+  }
+
+  return (
+    <Box component="div" className="prodItems">
+      <div className="productList">
+        {products.map((product) => (
+          <Card className="products" sx={{ maxWidth: 500, my: 5 }}>
+            <CardMedia
+              sx={{ height: 200 }}
+              image={product.image_url}
+              title={product.name}
+            />
+            <Typography>{product.name}</Typography>
+            <Typography>{product.type}</Typography>
+            <Typography>{product.availability}</Typography>
+            <Typography>{product.price}</Typography>
             <ProductBtn
               cartCount={onAdd}
               id={product.id}
               setProductItems={updateCart}
               productItems={cart}
             ></ProductBtn>
-          </div>
-        </li>
-      </ul>
-    ));
-  }
-  return (
-    <div className="productList">
-      {products.map((product) => (
-        <ul>
-          <li key={product.id}>
-            <div className="products">
-              <img src={product.image_url} alt="produce" />
-              <h2>{product.name}</h2>
-              <p>{product.type}</p>
-              <p>{product.availability}</p>
-              <p>
-                <strong>${product.price}</strong>
-              </p>
-              <ProductBtn
-                cartCount={onAdd}
-                id={product.id}
-                setProductItems={updateCart}
-                productItems={cart}
-              ></ProductBtn>
-            </div>
-          </li>
-        </ul>
-      ))}
-    </div>
+          </Card>
+        ))}
+      </div>
+    </Box>
   );
 }

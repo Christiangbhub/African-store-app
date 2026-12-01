@@ -1,38 +1,11 @@
-/* mobile first */
-/* styles for mobile */
-
-@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Archivo", sans-serif;
-}
-.navBar {
-  background-color: red;
-  height: 100px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.5rem;
-}
-
-.navBar ul {
-  display: flex;
-  list-style-type: none;
-  gap: 20px;
-  width: 100%;
-}
-
-.navBar ul li a {
-  color: black;
+a {
+  color: inherit;
   text-decoration: none;
 }
 
-.mobile-hide {
-  display: none;
+img {
+  max-width: 100%;
 }
-.searchBox {
-  width: 80%;
+
+.prodItems {
 }

@@ -1,101 +1,114 @@
-import cartIcon from "./assets/images/cart.svg";
-import React from "react";
 import { Link } from "react-router-dom";
-import {
-  DesktopOutlined,
-  FileOutlined,
-  MenuFoldOutlined,
-  MenuUnfoldOutlined,
-  PieChartOutlined,
-  TeamOutlined,
-} from "@ant-design/icons";
-import { Layout, Menu, theme } from "antd";
-const { Header, Content, Footer, Sider } = Layout;
-const layoutStyle = {
-  position: "relative",
-  minHeight: 360,
-};
-const siderStyle = {
-  position: "absolute",
-  top: 0,
-  bottom: 0,
-  insetInlineStart: 0,
-  zIndex: 10,
-};
-const items = [
-  PieChartOutlined,
-  DesktopOutlined,
-  TeamOutlined,
-  FileOutlined,
-].map((icon, index) => ({
-  key: String(index + 1),
-  icon: React.createElement(icon),
-  label: `Home`, //figure out how to add other nav links
-}));
+import AppBar from "@mui/material/AppBar";
+import Box from "@mui/material/Box";
+import Toolbar from "@mui/material/Toolbar";
+import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
+import IconButton from "@mui/material/IconButton";
+import MenuIcon from "@mui/icons-material/Menu";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import Badge from "@mui/material/Badge";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import * as React from "react";
+import TextField from "@mui/material/TextField";
 
-export function Navbar({ count, search, setSearch, inputStatus }) {
-  const [collapsed, setCollapsed] = React.useState(false);
-  const {
-    token: { colorBgContainer, borderRadiusLG },
-  } = theme.useToken();
-  const currentYear = new Date().getFullYear();
-  const handleUserInput = (e) => {
-    setSearch(e.target.value);
+export function Navbar({ count, setSearch }) {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
   };
-  const checkInput = () => {
-    if (!inputStatus) {
-      return (
-        <input
-          onChange={handleUserInput}
-          type="text"
-          className="searchBox"
-          placeholder="search for items"
-          value={search === undefined ? "" : search}
-        />
-      );
-    }
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+  const handleUserInput = (event) => {
+    setSearch(event.target.value);
   };
   return (
     <>
-      <Layout style={layoutStyle}>
-        <Sider
-          collapsible
-          collapsed={collapsed}
-          collapsedWidth="0"
-          style={siderStyle}
-          trigger={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-          onCollapse={setCollapsed}
-        >
-          <div className="demo-logo-vertical" />
-          <Menu
-            theme="dark"
-            mode="inline"
-            defaultSelectedKeys={["1"]}
-            items={items}
-          />
-        </Sider>
-        <Layout>
-          <Header
-            style={{
-              padding: 0,
-              background: colorBgContainer,
-            }}
-          />
-          <Content style={{ margin: "24px 16px 0" }}>
-            <div
-              style={{
-                padding: 24,
-                minHeight: 240,
-                background: colorBgContainer,
-                borderRadius: borderRadiusLG,
-              }}
-            ></div>
-          </Content>
-          <Footer style={{ textAlign: "center" }}>
-            BIMA FOODS©{currentYear}
-          </Footer>
-        </Layout>
-      </Layout>
+      <Box sx={{ flexGrow: 1 }}>
+        <AppBar position="static">
+          <Toolbar>
+            <IconButton
+              size="large"
+              edge="start"
+              color="inherit"
+              aria-label="menu"
+              sx={{ mr: 2, display: { md: "none" } }}
+              onClick={handleClick}
+            >
+              <MenuIcon sx={{ display: { md: "none" } }} />
+            </IconButton>
+            <Menu
+              anchorEl={anchorEl}
+              aria-haspopup="true"
+              aria-expanded={open}
+              open={open}
+              onClose={handleClose}
+              disableScrollLock={true}
+            >
+              <MenuItem onClick={handleClose}>
+                <Typography
+                  variant="h6"
+                  component={Link}
+                  to={"/"}
+                  sx={{ flexGrow: 1 }}
+                >
+                  Home
+                </Typography>
+              </MenuItem>
+
+              <MenuItem>
+                <Typography
+                  variant="h6"
+                  component={Link}
+                  to={"/products"}
+                  sx={{ flexGrow: 1 }}
+                >
+                  Products
+                </Typography>
+              </MenuItem>
+            </Menu>
+
+            <Box sx={{ display: { xs: "none", md: "flex" }, gap: 10 }}>
+              <Typography
+                variant="h6"
+                component={Link}
+                to={"/"}
+                sx={{ flexGrow: 1 }}
+              >
+                Home
+              </Typography>
+              <Typography
+                variant="h6"
+                component={Link}
+                to={"/products"}
+                sx={{ flexGrow: 1 }}
+              >
+                Products
+              </Typography>
+            </Box>
+            <TextField
+              onChange={handleUserInput}
+              id="userInput"
+              label="Search for item"
+              type="search"
+              variant="filled"
+            />
+            <IconButton aria-label="cart-icon count">
+              <Badge
+                component={Link}
+                to="/cart"
+                badgeContent={count}
+                color="secondary"
+              >
+                <ShoppingCartIcon />
+              </Badge>
+            </IconButton>
+          </Toolbar>
+        </AppBar>
+      </Box>
     </>
   );
 }
