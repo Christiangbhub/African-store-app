@@ -17,7 +17,17 @@ function ProductBtn({ cartCount, id, setProductItems, productItems }) {
   );
 
   const fullCartBtn = (
-    <Box sx={{ display: { xs: "flex" } }} className="fw">
+    <Box
+      sx={{
+        display: {
+          xs: "flex",
+          justifyContent: "start",
+          alignItems: "center",
+          gap: "20px",
+        },
+      }}
+      className="fw"
+    >
       <Button
         variant="contained"
         size="small"
@@ -139,20 +149,24 @@ export function Products({
         {products.map((product) => (
           <Card className="products" sx={{ maxWidth: 500, my: 5 }}>
             <CardMedia
-              sx={{ height: 200 }}
+              sx={{ height: 300 }}
               image={product.image_url}
               title={product.name}
             />
-            <Typography>{product.name}</Typography>
-            <Typography>{product.type}</Typography>
-            <Typography>{product.availability}</Typography>
-            <Typography>{product.price}</Typography>
-            <ProductBtn
-              cartCount={onAdd}
-              id={product.id}
-              setProductItems={updateCart}
-              productItems={cart}
-            ></ProductBtn>
+            <CardContent>
+              <Typography variant="h5">{product.name}</Typography>
+              <Typography>{product.type}</Typography>
+              <Typography>{product.availability}</Typography>
+              <Typography variant="h6">${product.price}</Typography>
+            </CardContent>
+            <CardActions>
+              <ProductBtn
+                cartCount={onAdd}
+                id={product.id}
+                setProductItems={updateCart}
+                productItems={cart}
+              ></ProductBtn>
+            </CardActions>
           </Card>
         ))}
       </div>

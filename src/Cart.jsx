@@ -1,4 +1,14 @@
 import { use, useState } from "react";
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardActions from "@mui/material/CardActions";
+import CardContent from "@mui/material/CardContent";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import CardMedia from "@mui/material/CardMedia";
+import IconButton from "@mui/material/IconButton";
+
+import DeleteIcon from "@mui/icons-material/Delete";
 
 export function Cart({ cartItems, products, count, setCount, setInputStatus }) {
   function CartMenu({ id, quantity, setCount }) {
@@ -20,15 +30,35 @@ export function Cart({ cartItems, products, count, setCount, setInputStatus }) {
     };
 
     return (
-      <div className="flex">
-        <button onClick={subtractCartQty} className="btn subtractBtn">
+      <Box
+        sx={{
+          display: {
+            xs: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "20px",
+          },
+        }}
+        className="fw"
+      >
+        <Button
+          variant="contained"
+          size="small"
+          onClick={subtractCartQty}
+          className="btn subtractBtn"
+        >
           -
-        </button>
-        <span className="fw">{quantity}</span>
-        <button onClick={addCartQty} className="btn addBtn">
+        </Button>
+        <Typography>{quantity}</Typography>
+        <Button
+          variant="contained"
+          size="small"
+          onClick={addCartQty}
+          className="btn addBtn"
+        >
           +
-        </button>
-      </div>
+        </Button>
+      </Box>
     );
   }
 
@@ -71,44 +101,62 @@ export function Cart({ cartItems, products, count, setCount, setInputStatus }) {
     }
     return (
       <div key={item.id} className="left_item">
-        <div className="products">
-          <span
-            onClick={() => removeItemFromCart(item.id, cartQuantity(item.id))}
-            className="deleteItem"
-          >
-            🗑️
-          </span>
-          <img src={item.image_url} alt="produiteme" />
-          <h2>{item.name}</h2>
-          <p>{item.type}</p>
-          <p>{item.availability}</p>
-          <p>
-            <strong>${item.price}</strong>
-          </p>
+        <Box className="products">
+          <Card>
+            <CardContent>
+              <IconButton
+                size="large"
+                edge="start"
+                color="inherit"
+                aria-label="delete-icon"
+                onClick={() =>
+                  removeItemFromCart(item.id, cartQuantity(item.id))
+                }
+              >
+                <DeleteIcon
+                  sx={{
+                    "&:hover, &:active": {
+                      color: "#bc5555",
+                      transform: "scale(1.05)",
+                    },
+                  }}
+                />
+              </IconButton>
 
-          <CartMenu
-            id={item.id}
-            quantity={cartQuantity(item.id)}
-            setCount={setCount}
-          ></CartMenu>
-
-          <strong>
-            Total: ${(item.price * cartQuantity(item.id)).toFixed(2)}
-          </strong>
-        </div>
+              <CardMedia
+                sx={{ height: 100 }}
+                image={item.image_url}
+                title={item.name}
+              ></CardMedia>
+              <Typography variant="h5">{item.name}</Typography>
+              <Typography>{item.type}</Typography>
+              <Typography>{item.availability}</Typography>
+              <Typography variant="h6">${item.price}</Typography>
+            </CardContent>
+            <CardActions>
+              <CartMenu
+                id={item.id}
+                quantity={cartQuantity(item.id)}
+                setCount={setCount}
+              ></CartMenu>
+            </CardActions>
+          </Card>
+        </Box>
       </div>
     );
   });
 
   return (
     <>
-      <div className="grid_container">
+      <Box className="grid_container">
         <div className="left">{display}</div>
-        <div className="right">
-          <p>Subtotal:{total.toFixed(2)}</p>
-          <button>Checkout</button>
-        </div>
-      </div>
+        <Box className="right" sx={{ my: 5 }}>
+          <Typography variant="h5">Subtotal:{total.toFixed(2)}</Typography>
+          <Button variant="contained" color="success">
+            Checkout
+          </Button>
+        </Box>
+      </Box>
     </>
   );
 }

@@ -12,8 +12,53 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import * as React from "react";
 import TextField from "@mui/material/TextField";
+import { styled, alpha } from "@mui/material/styles";
+import SearchIcon from "@mui/icons-material/Search";
+import InputBase from "@mui/material/InputBase";
 
-export function Navbar({ count, setSearch }) {
+//search bar
+const Search = styled("div")(({ theme }) => ({
+  position: "relative",
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: alpha(theme.palette.common.white, 0.15),
+  "&:hover": {
+    backgroundColor: alpha(theme.palette.common.white, 0.25),
+  },
+  marginLeft: 0,
+  width: "100%",
+  [theme.breakpoints.up("sm")]: {
+    marginLeft: theme.spacing(1),
+    width: "auto",
+  },
+}));
+
+const SearchIconWrapper = styled("div")(({ theme }) => ({
+  padding: theme.spacing(0, 2),
+  height: "100%",
+  position: "absolute",
+  pointerEvents: "none",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+}));
+
+const StyledInputBase = styled(InputBase)(({ theme }) => ({
+  color: "inherit",
+  width: "100%",
+  "& .MuiInputBase-input": {
+    padding: theme.spacing(1, 1, 1, 0),
+    // vertical padding + font size from searchIcon
+    paddingLeft: `calc(1em + ${theme.spacing(4)})`,
+    transition: theme.transitions.create("width"),
+    [theme.breakpoints.up("sm")]: {
+      width: "12ch",
+      "&:focus": {
+        width: "20ch",
+      },
+    },
+  },
+}));
+export function Navbar({ count, setSearch, search }) {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -25,9 +70,11 @@ export function Navbar({ count, setSearch }) {
   const handleUserInput = (event) => {
     setSearch(event.target.value);
   };
+
   return (
     <>
       <Box sx={{ flexGrow: 1 }}>
+        {/* dropdown menu */}
         <AppBar position="static">
           <Toolbar>
             <IconButton
@@ -49,53 +96,46 @@ export function Navbar({ count, setSearch }) {
               disableScrollLock={true}
             >
               <MenuItem onClick={handleClose}>
-                <Typography
-                  variant="h6"
-                  component={Link}
-                  to={"/"}
-                  sx={{ flexGrow: 1 }}
-                >
+                <Typography variant="h6" component={Link} to={"/"}>
                   Home
                 </Typography>
               </MenuItem>
 
               <MenuItem>
-                <Typography
-                  variant="h6"
-                  component={Link}
-                  to={"/products"}
-                  sx={{ flexGrow: 1 }}
-                >
+                <Typography variant="h6" component={Link} to={"/products"}>
                   Products
                 </Typography>
               </MenuItem>
             </Menu>
 
-            <Box sx={{ display: { xs: "none", md: "flex" }, gap: 10 }}>
-              <Typography
-                variant="h6"
-                component={Link}
-                to={"/"}
-                sx={{ flexGrow: 1 }}
-              >
-                Home
-              </Typography>
-              <Typography
-                variant="h6"
-                component={Link}
-                to={"/products"}
-                sx={{ flexGrow: 1 }}
-              >
-                Products
-              </Typography>
-            </Box>
-            <TextField
-              onChange={handleUserInput}
-              id="userInput"
-              label="Search for item"
-              type="search"
-              variant="filled"
-            />
+            <Typography
+              variant="h6"
+              component={Link}
+              to={"/"}
+              sx={{ display: { xs: "none", md: "flex" }, mx: 1 }}
+            >
+              Home
+            </Typography>
+            <Typography
+              variant="h6"
+              component={Link}
+              to={"/products"}
+              sx={{ display: { xs: "none", md: "flex" } }}
+            >
+              Products
+            </Typography>
+
+            <Search sx={{ flexGrow: 1 }}>
+              <SearchIconWrapper>
+                <SearchIcon />
+              </SearchIconWrapper>
+              <StyledInputBase
+                placeholder="Search…"
+                inputProps={{ "aria-label": "search" }}
+                value={search}
+                onChange={(e) => handleUserInput(e)}
+              />
+            </Search>
             <IconButton aria-label="cart-icon count">
               <Badge
                 component={Link}
