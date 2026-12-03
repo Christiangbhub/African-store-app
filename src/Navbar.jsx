@@ -73,16 +73,16 @@ export function Navbar({ count, setSearch, search }) {
 
   return (
     <>
-      <Box sx={{ flexGrow: 1 }}>
+      <Box>
         {/* dropdown menu */}
         <AppBar position="static">
-          <Toolbar>
+          <Toolbar sx={{ gap: { xs: 1, md: 5 } }}>
             <IconButton
               size="large"
               edge="start"
               color="inherit"
               aria-label="menu"
-              sx={{ mr: 2, display: { md: "none" } }}
+              sx={{ display: { md: "none" } }}
               onClick={handleClick}
             >
               <MenuIcon sx={{ display: { md: "none" } }} />
@@ -107,14 +107,17 @@ export function Navbar({ count, setSearch, search }) {
                 </Typography>
               </MenuItem>
             </Menu>
-
             <Typography
               variant="h6"
               component={Link}
               to={"/"}
-              sx={{ display: { xs: "none", md: "flex" }, mx: 1 }}
+              sx={{
+                display: { xs: "none", md: "flex" },
+                mx: 1,
+                fontWeight: "bold",
+              }}
             >
-              Home
+              BIMA FOODS
             </Typography>
             <Typography
               variant="h6"
@@ -124,8 +127,7 @@ export function Navbar({ count, setSearch, search }) {
             >
               Products
             </Typography>
-
-            <Search sx={{ flexGrow: 1 }}>
+            <Search sx={{ flex: "1 0 0" }}>
               <SearchIconWrapper>
                 <SearchIcon />
               </SearchIconWrapper>
@@ -136,6 +138,18 @@ export function Navbar({ count, setSearch, search }) {
                 onChange={(e) => handleUserInput(e)}
               />
             </Search>
+            <Typography
+              variant="h6"
+              sx={{ display: { xs: "none", md: "flex" } }}
+            >
+              Sign in
+            </Typography>{" "}
+            <Typography
+              variant="h6"
+              sx={{ display: { xs: "none", md: "flex" } }}
+            >
+              Login
+            </Typography>
             <IconButton aria-label="cart-icon count">
               <Badge
                 component={Link}

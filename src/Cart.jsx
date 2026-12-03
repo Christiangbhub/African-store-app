@@ -101,10 +101,13 @@ export function Cart({ cartItems, products, count, setCount, setInputStatus }) {
     }
     return (
       <div key={item.id} className="left_item">
+        {/* flex container */}
         <Box className="products">
-          <Card>
-            <CardContent>
+          {/* flex item */}
+          <Card sx={{ my: 2, boxShadow: 5 }}>
+            <Box sx={{ display: { md: "flex" }, gap: 5 }}>
               <IconButton
+                sx={{ order: 2, cursor: "pointer" }}
                 size="large"
                 edge="start"
                 color="inherit"
@@ -116,30 +119,38 @@ export function Cart({ cartItems, products, count, setCount, setInputStatus }) {
                 <DeleteIcon
                   sx={{
                     "&:hover, &:active": {
-                      color: "#bc5555",
+                      color: "#bb2525",
                       transform: "scale(1.05)",
                     },
                   }}
                 />
               </IconButton>
 
-              <CardMedia
-                sx={{ height: 100 }}
-                image={item.image_url}
-                title={item.name}
-              ></CardMedia>
-              <Typography variant="h5">{item.name}</Typography>
-              <Typography>{item.type}</Typography>
-              <Typography>{item.availability}</Typography>
-              <Typography variant="h6">${item.price}</Typography>
-            </CardContent>
-            <CardActions>
-              <CartMenu
-                id={item.id}
-                quantity={cartQuantity(item.id)}
-                setCount={setCount}
-              ></CartMenu>
-            </CardActions>
+              <Box
+                sx={{ maxWidth: { xs: "100%", md: "20rem" }, flex: "1 0 0" }}
+              >
+                <CardMedia
+                  sx={{ height: 200, width: "100%" }}
+                  image={item.image_url}
+                  title={item.name}
+                ></CardMedia>
+              </Box>
+              <Box>
+                <CardContent>
+                  <Typography variant="h5">{item.name}</Typography>
+                  <Typography>{item.type}</Typography>
+                  <Typography>{item.availability}</Typography>
+                  <Typography variant="h6">${item.price}</Typography>
+                </CardContent>
+                <CardActions>
+                  <CartMenu
+                    id={item.id}
+                    quantity={cartQuantity(item.id)}
+                    setCount={setCount}
+                  ></CartMenu>
+                </CardActions>
+              </Box>
+            </Box>
           </Card>
         </Box>
       </div>
@@ -148,9 +159,27 @@ export function Cart({ cartItems, products, count, setCount, setInputStatus }) {
 
   return (
     <>
-      <Box className="grid_container">
-        <div className="left">{display}</div>
-        <Box className="right" sx={{ my: 5 }}>
+      <Box
+        className="container"
+        sx={{
+          display: "flex",
+          flexDirection: { xs: "column", md: "row" },
+          justifyContent: "space-between",
+          gap: 10,
+        }}
+      >
+        <Box className="left" sx={{ flex: { md: "2 0 0" } }}>
+          {display}
+        </Box>
+        <Box
+          className="right"
+          sx={{
+            flex: { md: "1 0 0" },
+            alignSelf: "center",
+            my: 5,
+            textAlign: { xs: "center", md: "initial" },
+          }}
+        >
           <Typography variant="h5">Subtotal:{total.toFixed(2)}</Typography>
           <Button variant="contained" color="success">
             Checkout

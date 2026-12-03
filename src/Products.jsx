@@ -144,32 +144,41 @@ export function Products({
   }
 
   return (
-    <Box component="div" className="prodItems">
-      <div className="productList">
-        {products.map((product) => (
-          <Card className="products" sx={{ maxWidth: 500, my: 5 }}>
-            <CardMedia
-              sx={{ height: 300 }}
-              image={product.image_url}
-              title={product.name}
-            />
-            <CardContent>
-              <Typography variant="h5">{product.name}</Typography>
-              <Typography>{product.type}</Typography>
-              <Typography>{product.availability}</Typography>
-              <Typography variant="h6">${product.price}</Typography>
-            </CardContent>
-            <CardActions>
-              <ProductBtn
-                cartCount={onAdd}
-                id={product.id}
-                setProductItems={updateCart}
-                productItems={cart}
-              ></ProductBtn>
-            </CardActions>
-          </Card>
-        ))}
-      </div>
+    <Box
+      component="div"
+      className="prodItems"
+      sx={{
+        display: "flex",
+        flexDirection: { xs: "column", md: "row" },
+        flexWrap: "wrap",
+        maxWidth: "100%",
+        gap: 5,
+        my: 5,
+      }}
+    >
+      {products.map((product) => (
+        <Card className="products" sx={{ flex: { md: "1 0 15em" } }}>
+          <CardMedia
+            sx={{ height: 300 }}
+            image={product.image_url}
+            title={product.name}
+          />
+          <CardContent>
+            <Typography variant="h5">{product.name}</Typography>
+            <Typography>{product.type}</Typography>
+            <Typography>{product.availability}</Typography>
+            <Typography variant="h6">${product.price}</Typography>
+          </CardContent>
+          <CardActions>
+            <ProductBtn
+              cartCount={onAdd}
+              id={product.id}
+              setProductItems={updateCart}
+              productItems={cart}
+            ></ProductBtn>
+          </CardActions>
+        </Card>
+      ))}
     </Box>
   );
 }

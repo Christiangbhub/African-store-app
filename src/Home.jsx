@@ -1,10 +1,18 @@
-export function Home({ setSearch }) {
+import { Box, Button } from "@mui/material";
+import { Typography } from "@mui/material";
+import { useEffect } from "react";
+
+function Home({ setSearch }) {
   useEffect(() => {
     setSearch("");
   }, []);
   return (
     <>
-      <h1>Welcome to Bima foods</h1>
+      <Box>
+        <Typography variant="h3">Welcome to Bima foods</Typography>
+      </Box>
     </>
   );
 }
+
+export default Home;

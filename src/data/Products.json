@@ -38,5 +38,125 @@
     "availability": "In stock",
     "price": 13.99,
     "image_url": "https://julesafrimarket.com/cdn/shop/products/Screenshot_20210719-175350_Chrome.jpg?v=1629968456"
+  },
+  {
+    "id": 6,
+    "name": "Yam",
+    "type": "Produce",
+    "availability": "In stock",
+    "price": 18.99,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tubers_of_yam.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Plantain",
+    "type": "Produce",
+    "availability": "In stock",
+    "price": 8.5,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Plaintain.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Palm Oil",
+    "type": "Oil",
+    "availability": "In stock",
+    "price": 14.99,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bottles_of_palm_oil.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Egusi",
+    "type": "Grain",
+    "availability": "In stock",
+    "price": 22.75,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cup_of_Egusi.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Ogbono",
+    "type": "Grain",
+    "availability": "Out of stock",
+    "price": 19.5,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ogbono_seeds.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Crayfish",
+    "type": "Seafood",
+    "availability": "In stock",
+    "price": 12.99,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Crayfish%2C.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Stockfish",
+    "type": "Seafood",
+    "availability": "In stock",
+    "price": 28.99,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Stockfish%2C.jpg"
+  },
+  {
+    "id": 13,
+    "name": "Ugu Leaves",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 6.99,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ugu_(pumkpin_leaves).jpg"
+  },
+  {
+    "id": 14,
+    "name": "Scotch Bonnet Pepper",
+    "type": "Produce",
+    "availability": "In stock",
+    "price": 5.99,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Basket_of_scotch_bonnet_pepper.jpg"
+  },
+  {
+    "id": 15,
+    "name": "Onions",
+    "type": "Produce",
+    "availability": "In stock",
+    "price": 4.5,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Baskets_of_red_onions.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Tomatoes",
+    "type": "Produce",
+    "availability": "Out of stock",
+    "price": 7.25,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bowls_of_Tomatoe.jpg"
+  },
+  {
+    "id": 17,
+    "name": "Dried Ginger",
+    "type": "Spice",
+    "availability": "In stock",
+    "price": 9.99,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dried_Ginger.jpg"
+  },
+  {
+    "id": 18,
+    "name": "Dried Okra",
+    "type": "Vegetable",
+    "availability": "In stock",
+    "price": 11.5,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dried_Okro(Okra).jpg"
+  },
+  {
+    "id": 19,
+    "name": "Zobo Leaves",
+    "type": "Herb",
+    "availability": "In stock",
+    "price": 8.99,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Zobo_Leaves_(Hibiscus_Sabdariffa).jpg"
+  },
+  {
+    "id": 20,
+    "name": "Tiger Nuts",
+    "type": "Produce",
+    "availability": "Out of stock",
+    "price": 10.75,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dried_Tiger_nuts.jpg"
   }
 ]

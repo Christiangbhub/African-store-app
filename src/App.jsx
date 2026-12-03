@@ -5,16 +5,7 @@ import { Cart } from "./Cart";
 import { Products } from "./Products";
 import { Routes, Route } from "react-router-dom";
 import products from "./data/Products.json"; //data model
-function Home({ setSearch }) {
-  useEffect(() => {
-    setSearch("");
-  }, []);
-  return (
-    <>
-      <h1>Welcome to Bima foods</h1>
-    </>
-  );
-}
+import Home from "./Home.jsx";
 
 function App() {
   const [productsInCart, setProductsInCart] = useState([]);
