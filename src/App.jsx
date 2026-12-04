@@ -8,6 +8,7 @@ import products from "./data/Products.json"; //data model
 import Home from "./Home.jsx";
 import SignIn from "./Login.jsx";
 import Login from "./Login.jsx";
+import { Checkout } from "./Checkout.jsx";
 
 function App() {
   const [productsInCart, setProductsInCart] = useState([]);
@@ -39,7 +40,8 @@ function App() {
           }
         />
         <Route path="/" element={<Home setSearch={setUserSearch}></Home>} />
-        <Route path="/login" element={<Login></Login>} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/checkout" element={<Checkout />} />
         <Route
           path="/products"
           element={

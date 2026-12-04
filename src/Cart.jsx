@@ -9,8 +9,10 @@ import CardMedia from "@mui/material/CardMedia";
 import IconButton from "@mui/material/IconButton";
 
 import DeleteIcon from "@mui/icons-material/Delete";
+import { useNavigate } from "react-router-dom";
 
 export function Cart({ cartItems, products, count, setCount, setSearch }) {
+  const navigate = useNavigate();
   useEffect(() => {
     setSearch("");
   }, []);
@@ -110,7 +112,12 @@ export function Cart({ cartItems, products, count, setCount, setSearch }) {
           <Card sx={{ my: 2, boxShadow: 5 }}>
             <Box sx={{ display: { md: "flex" }, gap: 5 }}>
               <IconButton
-                sx={{ order: 2, cursor: "pointer" }}
+                sx={{
+                  order: 2,
+                  cursor: "pointer",
+                  height: "fit-content",
+                  alignSelf: "center",
+                }}
                 size="large"
                 edge="start"
                 color="inherit"
@@ -123,6 +130,7 @@ export function Cart({ cartItems, products, count, setCount, setSearch }) {
                   sx={{
                     "&:hover, &:active": {
                       color: "#bb2525",
+
                       transform: "scale(1.05)",
                     },
                   }}
@@ -184,7 +192,11 @@ export function Cart({ cartItems, products, count, setCount, setSearch }) {
           }}
         >
           <Typography variant="h5">Subtotal:{total.toFixed(2)}</Typography>
-          <Button variant="contained" color="success">
+          <Button
+            onClick={() => navigate("/checkout")}
+            variant="contained"
+            color="success"
+          >
             Checkout
           </Button>
         </Box>
