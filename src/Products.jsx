@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
@@ -123,7 +123,7 @@ export function Products({
     }
 
     return userSearchProductList.map((product) => (
-      <Card className="products" sx={{ maxWidth: 500, my: 5 }}>
+      <Card key={product.id} className="products" sx={{ maxWidth: 500, my: 5 }}>
         <CardMedia
           sx={{ height: 200 }}
           image={product.image_url}
@@ -157,7 +157,11 @@ export function Products({
       }}
     >
       {products.map((product) => (
-        <Card className="products" sx={{ flex: { md: "1 0 15em" } }}>
+        <Card
+          key={product.id}
+          className="products"
+          sx={{ flex: { md: "1 0 15em" } }}
+        >
           <CardMedia
             sx={{ height: 300 }}
             image={product.image_url}

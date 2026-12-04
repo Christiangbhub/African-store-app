@@ -15,6 +15,7 @@ import TextField from "@mui/material/TextField";
 import { styled, alpha } from "@mui/material/styles";
 import SearchIcon from "@mui/icons-material/Search";
 import InputBase from "@mui/material/InputBase";
+import { useNavigate } from "react-router-dom";
 
 //search bar
 const Search = styled("div")(({ theme }) => ({
@@ -67,9 +68,12 @@ export function Navbar({ count, setSearch, search }) {
   const handleClose = () => {
     setAnchorEl(null);
   };
+  const navigate = useNavigate();
   const handleUserInput = (event) => {
     setSearch(event.target.value);
+    navigate("/products");
   };
+  const clear = (e) => (e.target.value = "");
 
   return (
     <>
@@ -140,15 +144,17 @@ export function Navbar({ count, setSearch, search }) {
             </Search>
             <Typography
               variant="h6"
+              component={Link}
+              to={"/login"}
               sx={{ display: { xs: "none", md: "flex" } }}
             >
-              Sign in
+              Login
             </Typography>{" "}
             <Typography
               variant="h6"
               sx={{ display: { xs: "none", md: "flex" } }}
             >
-              Login
+              Register
             </Typography>
             <IconButton aria-label="cart-icon count">
               <Badge

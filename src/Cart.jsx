@@ -1,4 +1,4 @@
-import { use, useState } from "react";
+import { use, useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
@@ -10,7 +10,10 @@ import IconButton from "@mui/material/IconButton";
 
 import DeleteIcon from "@mui/icons-material/Delete";
 
-export function Cart({ cartItems, products, count, setCount, setInputStatus }) {
+export function Cart({ cartItems, products, count, setCount, setSearch }) {
+  useEffect(() => {
+    setSearch("");
+  }, []);
   function CartMenu({ id, quantity, setCount }) {
     //function to find cartQuantity
 

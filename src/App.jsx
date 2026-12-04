@@ -6,6 +6,8 @@ import { Products } from "./Products";
 import { Routes, Route } from "react-router-dom";
 import products from "./data/Products.json"; //data model
 import Home from "./Home.jsx";
+import SignIn from "./Login.jsx";
+import Login from "./Login.jsx";
 
 function App() {
   const [productsInCart, setProductsInCart] = useState([]);
@@ -37,6 +39,7 @@ function App() {
           }
         />
         <Route path="/" element={<Home setSearch={setUserSearch}></Home>} />
+        <Route path="/login" element={<Login></Login>} />
         <Route
           path="/products"
           element={
