@@ -9,12 +9,29 @@ import Home from "./Home.jsx";
 import SignIn from "./Login.jsx";
 import Login from "./Login.jsx";
 import { Checkout } from "./Checkout.jsx";
+import { auth } from "./backend/firebase.js";
+import { onAuthStateChanged } from "firebase/auth";
 
 function App() {
   const [productsInCart, setProductsInCart] = useState([]);
   const [cartCount, setCartCount] = useState(0);
   const [userSearch, setUserSearch] = useState("");
   const [hideInput, setHideInput] = useState(false);
+
+  useEffect(() => {
+    // code runs once. because of [] empty array dependency
+    //ovbserves if user is signed in or not
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // User is signed in
+        const uid = user.uid;
+        console.log("Signed in as:", user.email);
+      } else {
+        // User is signed out
+        console.log("No user is signed in");
+      }
+    });
+  }, []);
 
   return (
     <>

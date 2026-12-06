@@ -110,13 +110,17 @@ export function Cart({ cartItems, products, count, setCount, setSearch }) {
         <Box className="products">
           {/* flex item */}
           <Card sx={{ my: 2, boxShadow: 5 }}>
-            <Box sx={{ display: { md: "flex" }, gap: 5 }}>
+            <Box
+              sx={{
+                display: { md: "flex", justifyContent: "space-between" },
+              }}
+            >
               <IconButton
                 sx={{
                   order: 2,
                   cursor: "pointer",
                   height: "fit-content",
-                  alignSelf: "center",
+                  alignSelf: "flex-end",
                 }}
                 size="large"
                 edge="start"
@@ -176,10 +180,15 @@ export function Cart({ cartItems, products, count, setCount, setSearch }) {
           display: "flex",
           flexDirection: { xs: "column", md: "row" },
           justifyContent: "space-between",
-          gap: 10,
+          gap: 5,
         }}
       >
-        <Box className="left" sx={{ flex: { md: "2 0 0" } }}>
+        <Box
+          className="left"
+          sx={{
+            flex: { md: "1 0 0" },
+          }}
+        >
           {display}
         </Box>
         <Box

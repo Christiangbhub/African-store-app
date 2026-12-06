@@ -2,16 +2,41 @@ import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
 import { FormControl } from "@mui/material";
 import Typography from "@mui/material/Typography";
+import { auth } from "./backend/firebase";
+import { signInWithEmailAndPassword } from "firebase/auth";
 
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+  const navigate = useNavigate();
+  function formHandler(e) {
+    e.preventDefault();
+    signInWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        // Signed in
+        const user = userCredential.user;
+        console.log(user);
+        navigate("/checkout");
+      })
+      .catch((error) => {
+        console.log(error.message);
+        setPassword("");
+        setErrorMessage("Invalid email or password. Try again!");
+      });
+  }
+
   return (
     <>
       <p>Login</p>
 
       <Box
+        onSubmit={(e) => formHandler(e)}
         sx={{
           display: "flex",
           justifyContent: "center",
@@ -33,6 +58,8 @@ function Login() {
               id="standard-basic"
               label="Email"
               variant="standard"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               name="email"
               sx={{ flex: "1 0 0", my: 1 }}
             />
@@ -40,10 +67,19 @@ function Login() {
               id="standard-password-input"
               label="Password"
               type="password"
+              value={password}
               variant="standard"
               name="password"
+              onChange={(e) => setPassword(e.target.value)}
               sx={{ my: 1 }}
             />
+            <Typography
+              color="warning"
+              sx={{ fontWeight: "bold" }}
+              variant="caption"
+            >
+              {errorMessage}
+            </Typography>
             <Button type="submit" variant="contained">
               Login
             </Button>

@@ -110,6 +110,16 @@ export function Navbar({ count, setSearch, search }) {
                   Products
                 </Typography>
               </MenuItem>
+              <MenuItem>
+                <Typography variant="h6" component={Link} to={"/login"}>
+                  Login
+                </Typography>
+              </MenuItem>
+              <MenuItem>
+                <Typography variant="h6" component={Link} to={"/register"}>
+                  Register
+                </Typography>
+              </MenuItem>
             </Menu>
             <Typography
               variant="h6"
