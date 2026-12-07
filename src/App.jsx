@@ -11,6 +11,8 @@ import Login from "./Login.jsx";
 import { Checkout } from "./Checkout.jsx";
 import { auth } from "./backend/firebase.js";
 import { onAuthStateChanged } from "firebase/auth";
+import { Register } from "./Register.jsx";
+import { ProtectedRoute } from "./utils/ProtectedRoute.jsx";
 
 function App() {
   const [productsInCart, setProductsInCart] = useState([]);
@@ -32,6 +34,9 @@ function App() {
       }
     });
   }, []);
+
+  if (auth) {
+  }
 
   return (
     <>
@@ -56,9 +61,14 @@ function App() {
             />
           }
         />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/checkout" element={<Checkout />} />
+        </Route>
+        <Route path="*" element={<Home setSearch={setUserSearch}></Home>} />
         <Route path="/" element={<Home setSearch={setUserSearch}></Home>} />
         <Route path="/login" element={<Login />} />
-        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/register" element={<Register />} />
+
         <Route
           path="/products"
           element={

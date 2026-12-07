@@ -161,6 +161,8 @@ export function Navbar({ count, setSearch, search }) {
               Login
             </Typography>{" "}
             <Typography
+              component={Link}
+              to={"/register"}
               variant="h6"
               sx={{ display: { xs: "none", md: "flex" } }}
             >
