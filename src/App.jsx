@@ -10,7 +10,7 @@ import SignIn from "./Login.jsx";
 import Login from "./Login.jsx";
 import { Checkout } from "./Checkout.jsx";
 import { auth } from "./backend/firebase.js";
-import { onAuthStateChanged } from "firebase/auth";
+import { onAuthStateChanged, signOut } from "firebase/auth";
 import { Register } from "./Register.jsx";
 import { ProtectedRoute } from "./utils/ProtectedRoute.jsx";
 
@@ -20,23 +20,44 @@ function App() {
   const [userSearch, setUserSearch] = useState("");
   const [hideInput, setHideInput] = useState(false);
 
+  const [userAuth, setUserAuth] = useState(auth);
+  const [isLoading, setIsLoading] = useState(true);
+  async function getUserAuthenticationStatus(userAuth, user) {
+    if (userAuth) {
+      // User is signed in
+      console.log("isLoading: ", isLoading);
+      if (user === null) {
+        console.log("user is not logged in");
+      } else {
+        {
+          console.log("user: ", user.email);
+          setIsLoading(false);
+        }
+      }
+    } else {
+      // User is signed out
+      console.log("No user is signed in");
+    }
+    return user;
+  }
   useEffect(() => {
     // code runs once. because of [] empty array dependency
-    //ovbserves if user is signed in or not
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        // User is signed in
-        const uid = user.uid;
-        console.log("Signed in as:", user.email);
-      } else {
-        // User is signed out
-        console.log("No user is signed in");
-      }
+    //ovbserver. always watching for changes. if user is signed in or not
+    onAuthStateChanged(userAuth, (user) => {
+      const userLogin = getUserAuthenticationStatus(userAuth, user);
+      console.log(userLogin);
     });
-  }, []);
+  }, [isLoading]);
 
-  if (auth) {
-  }
+  const logout = (userAuth) => {
+    signOut(userAuth)
+      .then(() => {
+        console.log("sign out successfully");
+      })
+      .error((error) => {
+        console.log(error);
+      });
+  };
 
   return (
     <>
@@ -45,6 +66,7 @@ function App() {
         search={userSearch}
         setSearch={setUserSearch}
         inputStatus={hideInput}
+        logout={logout}
       ></Navbar>
 
       <Routes>
@@ -61,12 +83,14 @@ function App() {
             />
           }
         />
-        <Route element={<ProtectedRoute />}>
+
+        <Route element={<ProtectedRoute status={isLoading} />}>
           <Route path="/checkout" element={<Checkout />} />
         </Route>
-        <Route path="*" element={<Home setSearch={setUserSearch}></Home>} />
+
+        {/* <Route path="*" element={<Home setSearch={setUserSearch}></Home>} /> */}
         <Route path="/" element={<Home setSearch={setUserSearch}></Home>} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<Login loginStatus={isLoading} />} />
         <Route path="/register" element={<Register />} />
 
         <Route

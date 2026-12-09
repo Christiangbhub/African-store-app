@@ -1,9 +1,10 @@
 // ProtectedRoute.jsx
 import { Navigate, Outlet } from "react-router-dom";
-import { auth } from "../backend/firebase"; // Your custom auth hook
 
-export const ProtectedRoute = () => {
-  const user = auth.currentUser; //defualt: user is not authenticated
-  console.log(user);
-  return user ? <Outlet /> : <Navigate to="/login" />;
+export const ProtectedRoute = ({ status }) => {
+  console.log("user is not logged in or is still loading user", status);
+  if (status) {
+    return <p>Firebase is stil loading user info</p>;
+  }
+  return !status ? <Outlet /> : <Navigate to="/login" />;
 };

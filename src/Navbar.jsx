@@ -59,7 +59,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
     },
   },
 }));
-export function Navbar({ count, setSearch, search }) {
+export function Navbar({ count, setSearch, search, logout }) {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -120,6 +120,11 @@ export function Navbar({ count, setSearch, search }) {
                   Register
                 </Typography>
               </MenuItem>
+              <MenuItem>
+                <Typography variant="h6" onClick={() => logout()}>
+                  Logout
+                </Typography>
+              </MenuItem>
             </Menu>
             <Typography
               variant="h6"
@@ -159,7 +164,13 @@ export function Navbar({ count, setSearch, search }) {
               sx={{ display: { xs: "none", md: "flex" } }}
             >
               Login
-            </Typography>{" "}
+            </Typography>
+            <Typography
+              variant="h6"
+              sx={{ display: { xs: "none", md: "flex" } }}
+            >
+              Logout
+            </Typography>
             <Typography
               component={Link}
               to={"/register"}

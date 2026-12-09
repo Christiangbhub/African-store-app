@@ -8,13 +8,14 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-function Login() {
+function Login({ loginStatus }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const navigate = useNavigate();
+
   function formHandler(e) {
     e.preventDefault();
     signInWithEmailAndPassword(auth, email, password)
@@ -29,8 +30,13 @@ function Login() {
         setErrorMessage("Invalid email or password. Try again!");
       });
   }
+  console.log("login status", loginStatus);
 
-  return (
+  return !loginStatus ? (
+    <>
+      <p>user is alreadly logged in</p>
+    </>
+  ) : (
     <>
       <p>Login</p>
 
