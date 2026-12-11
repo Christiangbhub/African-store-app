@@ -10,69 +10,61 @@ import IconButton from "@mui/material/IconButton";
 
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useNavigate } from "react-router-dom";
+function CartMenu({ id, quantity, setCount, cartItems }) {
+  //function to find cartQuantity
 
-export function Cart({ cartItems, products, count, setCount, setSearch }) {
-  const navigate = useNavigate();
-  useEffect(() => {
-    setSearch("");
-  }, []);
-  function CartMenu({ id, quantity, setCount }) {
-    //function to find cartQuantity
+  const addCartQty = () => {
+    setCount((count) => count + 1);
 
-    const addCartQty = () => {
-      setCount((count) => count + 1);
-      const check = cartItems.find((item) => item.productId === id);
-      if (check !== undefined) {
-        check.quantity += 1;
-      }
-    };
-    const subtractCartQty = () => {
-      setCount((count) => count - 1);
-      const check = cartItems.find((item) => item.productId === id);
-      if (check !== undefined) {
-        check.quantity -= 1;
-      }
-    };
+    const check = cartItems.find((item) => item.productId === id);
+    console.log(cartItems);
+    if (check !== undefined) {
+      check.quantity += 1;
+    }
 
-    return (
-      <Box
-        sx={{
-          display: {
-            xs: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: "20px",
-          },
-        }}
-        className="fw"
-      >
-        <Button
-          variant="contained"
-          size="small"
-          onClick={subtractCartQty}
-          className="btn subtractBtn"
-        >
-          -
-        </Button>
-        <Typography>{quantity}</Typography>
-        <Button
-          variant="contained"
-          size="small"
-          onClick={addCartQty}
-          className="btn addBtn"
-        >
-          +
-        </Button>
-      </Box>
-    );
-  }
-
-  const cartQuantity = (id) => {
+    console.log(check);
+  };
+  const subtractCartQty = () => {
+    setCount((count) => count - 1);
     const check = cartItems.find((item) => item.productId === id);
     if (check !== undefined) {
-      return check.quantity;
+      check.quantity -= 1;
     }
   };
+
+  return (
+    <Box
+      sx={{
+        display: {
+          xs: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: "20px",
+        },
+      }}
+      className="fw"
+    >
+      <Button
+        variant="contained"
+        size="small"
+        onClick={subtractCartQty}
+        className="btn subtractBtn"
+      >
+        -
+      </Button>
+      <Typography>{quantity}</Typography>
+      <Button
+        variant="contained"
+        size="small"
+        onClick={addCartQty}
+        className="btn addBtn"
+      >
+        +
+      </Button>
+    </Box>
+  );
+}
+export function Cart({ cartItems, products, count, setCount, setSearch }) {
   if (cartItems.length === 0 || count === 0) {
     return <p>Cart is empty</p>;
   }
@@ -82,6 +74,18 @@ export function Cart({ cartItems, products, count, setCount, setSearch }) {
   });
 
   const [items, setItems] = useState(cart);
+
+  const navigate = useNavigate();
+  useEffect(() => {
+    setSearch("");
+  }, []);
+
+  const cartQuantity = (id) => {
+    const check = cartItems.find((item) => item.productId === id);
+    if (check !== undefined) {
+      return check.quantity;
+    }
+  };
 
   //function to calculate subtotal
 
@@ -162,6 +166,7 @@ export function Cart({ cartItems, products, count, setCount, setSearch }) {
                     id={item.id}
                     quantity={cartQuantity(item.id)}
                     setCount={setCount}
+                    cartItems={cartItems}
                   ></CartMenu>
                 </CardActions>
               </Box>

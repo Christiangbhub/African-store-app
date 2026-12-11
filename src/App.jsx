@@ -15,39 +15,41 @@ import { Register } from "./Register.jsx";
 import { ProtectedRoute } from "./utils/ProtectedRoute.jsx";
 
 function App() {
-  const [productsInCart, setProductsInCart] = useState([]);
-  const [cartCount, setCartCount] = useState(0);
+  const savedProducts = localStorage.getItem("cartItems");
+  const savedCount = localStorage.getItem("cartCount");
+  const [productsInCart, setProductsInCart] = useState(
+    JSON.parse(savedProducts) || [],
+  );
+  const [cartCount, setCartCount] = useState(JSON.parse(savedCount) || 0);
   const [userSearch, setUserSearch] = useState("");
   const [hideInput, setHideInput] = useState(false);
 
   const [userAuth, setUserAuth] = useState(auth);
   const [isLoading, setIsLoading] = useState(true);
-  async function getUserAuthenticationStatus(userAuth, user) {
-    if (userAuth) {
-      // User is signed in
-      console.log("isLoading: ", isLoading);
-      if (user === null) {
-        console.log("user is not logged in");
-      } else {
-        {
-          console.log("user: ", user.email);
-          setIsLoading(false);
-        }
-      }
-    } else {
-      // User is signed out
-      console.log("No user is signed in");
-    }
-    return user;
-  }
+
   useEffect(() => {
-    // code runs once. because of [] empty array dependency
     //ovbserver. always watching for changes. if user is signed in or not
     onAuthStateChanged(userAuth, (user) => {
-      const userLogin = getUserAuthenticationStatus(userAuth, user);
-      console.log(userLogin);
+      if (userAuth) {
+        // User is signed in
+        console.log("user is signed in", user.email);
+        setIsLoading(false);
+      } else {
+        // User is signed out
+        console.log("No user is signed in");
+      }
+      return user;
     });
   }, [isLoading]);
+
+  useEffect(() => {
+    localStorage.setItem("cartItems", JSON.stringify(productsInCart));
+    localStorage.setItem("cartCount", JSON.stringify(cartCount));
+
+    if (cartCount === 0) {
+      localStorage.removeItem("cartItems");
+    }
+  }, [productsInCart, cartCount]);
 
   const logout = (userAuth) => {
     signOut(userAuth)
