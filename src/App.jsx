@@ -29,17 +29,20 @@ function App() {
 
   useEffect(() => {
     //ovbserver. always watching for changes. if user is signed in or not
-    onAuthStateChanged(userAuth, (user) => {
-      if (userAuth) {
-        // User is signed in
-        console.log("user is signed in", user.email);
-        setIsLoading(false);
-      } else {
-        // User is signed out
-        console.log("No user is signed in");
-      }
-      return user;
-    });
+    const unsubscribe = () => {
+      onAuthStateChanged(userAuth, () => {
+        if (userAuth.currentUser !== null) {
+          // User is signed in
+          console.log(userAuth.currentUser.email);
+          setIsLoading(false);
+        } else {
+          // User is signed out
+          setIsLoading(true);
+          console.log("No user is signed in");
+        }
+      });
+    };
+    return unsubscribe();
   }, [isLoading]);
 
   useEffect(() => {

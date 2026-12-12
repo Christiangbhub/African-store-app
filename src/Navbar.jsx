@@ -11,12 +11,20 @@ import Badge from "@mui/material/Badge";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import * as React from "react";
+import { useState } from "react";
 import TextField from "@mui/material/TextField";
 import { styled, alpha } from "@mui/material/styles";
 import SearchIcon from "@mui/icons-material/Search";
 import InputBase from "@mui/material/InputBase";
 import { useNavigate } from "react-router-dom";
+import { auth } from "./backend/firebase";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogTitle from "@mui/material/DialogTitle";
 
+import { signOut } from "firebase/auth";
 //search bar
 const Search = styled("div")(({ theme }) => ({
   position: "relative",
@@ -59,7 +67,27 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
     },
   },
 }));
-export function Navbar({ count, setSearch, search, logout }) {
+export function Navbar({ count, setSearch, search }) {
+  //logout function
+  const [openState, setOpenState] = useState(false);
+
+  const HandleYesDialog = () => {
+    setOpenState(false);
+    signOut(auth)
+      .then(() => {
+        console.log("user signed out");
+        // Sign-out successful.
+      })
+      .catch((error) => {
+        // An error happened.
+        console.log(error);
+      });
+  };
+
+  const HandleNoDialog = () => {
+    setOpenState(false);
+  };
+
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -77,6 +105,30 @@ export function Navbar({ count, setSearch, search, logout }) {
 
   return (
     <>
+      <React.Fragment>
+        <Dialog
+          open={openState}
+          onClose={handleClose}
+          aria-labelledby="alert-dialog-title"
+          aria-describedby="alert-dialog-description"
+          role="alertdialog"
+        >
+          <DialogTitle id="alert-dialog-title">
+            {"Are you sure you want to logout?"}
+          </DialogTitle>
+          <DialogContent>
+            <DialogContentText id="alert-dialog-description">
+              Thank you for shopping. See you next time!
+            </DialogContentText>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={HandleNoDialog} autoFocus>
+              No
+            </Button>
+            <Button onClick={HandleYesDialog}>Yes</Button>
+          </DialogActions>
+        </Dialog>
+      </React.Fragment>
       <Box>
         {/* dropdown menu */}
         <AppBar position="static">
@@ -121,7 +173,7 @@ export function Navbar({ count, setSearch, search, logout }) {
                 </Typography>
               </MenuItem>
               <MenuItem>
-                <Typography variant="h6" onClick={() => logout()}>
+                <Typography variant="h6" onClick={() => setOpenState(true)}>
                   Logout
                 </Typography>
               </MenuItem>
@@ -168,6 +220,7 @@ export function Navbar({ count, setSearch, search, logout }) {
             <Typography
               variant="h6"
               sx={{ display: { xs: "none", md: "flex" } }}
+              onClick={() => setOpenState(true)}
             >
               Logout
             </Typography>
