@@ -6,6 +6,8 @@ import CardContent from "@mui/material/CardContent";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import CardMedia from "@mui/material/CardMedia";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import IconButton from "@mui/material/IconButton";
 function ProductBtn({ cartCount, id, setProductItems, productItems }) {
   const starterCount = productItems.find((item) => item.productId === id);
   const [count, setCount] = useState(starterCount ? starterCount.quantity : 0); //each product has their own count
@@ -119,28 +121,50 @@ export function Products({
       userSearchProductList === undefined ||
       userSearchProductList.length === 0
     ) {
-      return <p>Product not found</p>;
+      return (
+        <>
+          <Button variant="contained">
+            <IconButton onClick={() => setSearch("")}>
+              <ArrowBackIcon sx={{ color: "white" }} />
+            </IconButton>
+          </Button>
+          <p>Product not found</p>
+        </>
+      );
     }
 
-    return userSearchProductList.map((product) => (
-      <Card key={product.id} className="products" sx={{ maxWidth: 500, my: 5 }}>
-        <CardMedia
-          sx={{ height: 200 }}
-          image={product.image_url}
-          title={product.name}
-        />
-        <Typography>{product.name}</Typography>
-        <Typography>{product.type}</Typography>
-        <Typography>{product.availability}</Typography>
-        <Typography>{product.price}</Typography>
-        <ProductBtn
-          cartCount={onAdd}
-          id={product.id}
-          setProductItems={updateCart}
-          productItems={cart}
-        ></ProductBtn>
-      </Card>
-    ));
+    return (
+      <>
+        <Button variant="contained">
+          <IconButton onClick={() => setSearch("")}>
+            <ArrowBackIcon sx={{ color: "white" }} />
+          </IconButton>
+        </Button>
+        {userSearchProductList.map((product) => (
+          <Card
+            key={product.id}
+            className="products"
+            sx={{ maxWidth: 500, my: 5 }}
+          >
+            <CardMedia
+              sx={{ height: 200 }}
+              image={product.image_url}
+              title={product.name}
+            />
+            <Typography>{product.name}</Typography>
+            <Typography>{product.type}</Typography>
+            <Typography>{product.availability}</Typography>
+            <Typography>{product.price}</Typography>
+            <ProductBtn
+              cartCount={onAdd}
+              id={product.id}
+              setProductItems={updateCart}
+              productItems={cart}
+            ></ProductBtn>
+          </Card>
+        ))}
+      </>
+    );
   }
 
   return (
