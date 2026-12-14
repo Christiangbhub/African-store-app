@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
-import { FormControl } from "@mui/material";
+import { CardContent, FormControl, CardActions } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { auth } from "./backend/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
@@ -81,33 +81,29 @@ function Login({ loginStatus }) {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          height: "80vh",
-          mx: "auto",
-          p: 2,
+          height: "50vh",
         }}
         component="form"
-        autoComplete="on"
+        autoComplete="off"
       >
-        <Card sx={{ flex: { xs: "1 0 0", md: "35rem 0 0" }, p: 5 }}>
+        <Card>
           <Typography variant="h5" sx={{ textAlign: "center" }}>
             Sign In
           </Typography>
 
-          <FormControl fullWidth={true}>
-            <TextField
-              required={true}
-              id="filled-basic"
-              label="Email"
-              variant="filled"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              name="email"
-              sx={{ flex: "1 0 0", my: 1 }}
-            />
-          </FormControl>
-
-          <div>
-            <FormControl fullWidth={true} sx={{ my: 1 }}>
+          <CardContent>
+            <FormControl fullWidth>
+              <TextField
+                required={true}
+                id="filled-basic"
+                label="Email"
+                variant="filled"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                name="email"
+              />
+            </FormControl>
+            <FormControl fullWidth sx={{ my: 1 }}>
               <InputLabel htmlFor={`${filledPasswordId}-input`}>
                 Password
               </InputLabel>
@@ -137,13 +133,15 @@ function Login({ loginStatus }) {
                   </InputAdornment>
                 }
               />
+              <p>{errorMessage}</p>{" "}
             </FormControl>
-            <p>{errorMessage}</p>{" "}
-          </div>
+          </CardContent>
 
-          <Button fullWidth={true} type="submit" variant="contained">
-            Login
-          </Button>
+          <CardActions>
+            <Button fullWidth={true} type="submit" variant="contained">
+              Login
+            </Button>
+          </CardActions>
         </Card>
       </Box>
     </>
