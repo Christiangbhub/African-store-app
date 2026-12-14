@@ -4,17 +4,52 @@ import { FormControl } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { auth } from "./backend/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
-
+import * as React from "react";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+import Input from "@mui/material/Input";
+import FilledInput from "@mui/material/FilledInput";
+import OutlinedInput from "@mui/material/OutlinedInput";
+import InputLabel from "@mui/material/InputLabel";
+import IconButton from "@mui/material/IconButton";
+import InputAdornment from "@mui/material/InputAdornment";
+import FormHelperText from "@mui/material/FormHelperText";
+import MenuItem from "@mui/material/MenuItem";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import InfoOutlined from "@mui/icons-material/InfoOutlined";
 
 function Login({ loginStatus }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const filledPasswordId = React.useId();
+
+  const handleClickShowPassword = () => setShowPassword((show) => !show);
+  const handleMouseDownPassword = (event) => {
+    event.preventDefault();
+  };
+
+  const handleMouseUpPassword = (event) => {
+    event.preventDefault();
+  };
+
+  // An endAdornment coexists with the Select's chevron without overlapping it.
+  const infoEndAdornment = (
+    <InputAdornment position="end">
+      <InfoOutlined />
+    </InputAdornment>
+  );
+
+  const infoStartAdornment = (
+    <InputAdornment position="start">
+      <InfoOutlined />
+    </InputAdornment>
+  );
 
   function formHandler(e) {
     e.preventDefault();
@@ -46,49 +81,69 @@ function Login({ loginStatus }) {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-
-          height: "50vh",
+          height: "80vh",
           mx: "auto",
-          p: "10px",
+          p: 2,
         }}
         component="form"
         autoComplete="on"
       >
-        <Card sx={{ flex: { xs: "1 0 0", md: "35rem 0 0", p: 3 } }}>
+        <Card sx={{ flex: { xs: "1 0 0", md: "35rem 0 0" }, p: 5 }}>
           <Typography variant="h5" sx={{ textAlign: "center" }}>
-            Login with your Email and Password
+            Sign In
           </Typography>
-          <FormControl sx={{ width: "100%" }}>
+
+          <FormControl fullWidth={true}>
             <TextField
-              id="standard-basic"
+              required={true}
+              id="filled-basic"
               label="Email"
-              variant="standard"
+              variant="filled"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               name="email"
               sx={{ flex: "1 0 0", my: 1 }}
             />
-            <TextField
-              id="standard-password-input"
-              label="Password"
-              type="password"
-              value={password}
-              variant="standard"
-              name="password"
-              onChange={(e) => setPassword(e.target.value)}
-              sx={{ my: 1 }}
-            />
-            <Typography
-              color="warning"
-              sx={{ fontWeight: "bold" }}
-              variant="caption"
-            >
-              {errorMessage}
-            </Typography>
-            <Button type="submit" variant="contained">
-              Login
-            </Button>
           </FormControl>
+
+          <div>
+            <FormControl fullWidth={true} sx={{ my: 1 }}>
+              <InputLabel htmlFor={`${filledPasswordId}-input`}>
+                Password
+              </InputLabel>
+              <FilledInput
+                required={true}
+                placeholder="password"
+                name="password"
+                id={`${filledPasswordId}-input`}
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                endAdornment={
+                  <InputAdornment position="end">
+                    <IconButton
+                      aria-label={
+                        showPassword
+                          ? "hide the password"
+                          : "display the password"
+                      }
+                      onClick={handleClickShowPassword}
+                      onMouseDown={handleMouseDownPassword}
+                      onMouseUp={handleMouseUpPassword}
+                      edge="end"
+                    >
+                      {showPassword ? <VisibilityOff /> : <Visibility />}
+                    </IconButton>
+                  </InputAdornment>
+                }
+              />
+            </FormControl>
+            <p>{errorMessage}</p>{" "}
+          </div>
+
+          <Button fullWidth={true} type="submit" variant="contained">
+            Login
+          </Button>
         </Card>
       </Box>
     </>
