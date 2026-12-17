@@ -85,12 +85,22 @@ function App() {
               setCount={setCartCount}
               setSearch={setUserSearch}
               setInputStatus={setHideInput}
+              updateCart={setProductsInCart}
             />
           }
         />
 
         <Route element={<ProtectedRoute status={isLoading} />}>
-          <Route path="/checkout" element={<Checkout />} />
+          <Route
+            path="/checkout"
+            element={
+              <Checkout
+                cartItems={productsInCart}
+                products={products}
+                count={cartCount}
+              />
+            }
+          />
         </Route>
 
         {/* <Route path="*" element={<Home setSearch={setUserSearch}></Home>} /> */}

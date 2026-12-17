@@ -10,26 +10,34 @@ import IconButton from "@mui/material/IconButton";
 
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useNavigate } from "react-router-dom";
-function CartMenu({ id, quantity, setCount, cartItems }) {
+function CartMenu({ id, quantity, setCount, cartItems, updateCartItems }) {
   //function to find cartQuantity
 
   const addCartQty = () => {
     setCount((count) => count + 1);
 
     const check = cartItems.find((item) => item.productId === id);
-    console.log(cartItems);
+
     if (check !== undefined) {
       check.quantity += 1;
     }
-
-    console.log(check);
   };
   const subtractCartQty = () => {
     setCount((count) => count - 1);
     const check = cartItems.find((item) => item.productId === id);
+
     if (check !== undefined) {
       check.quantity -= 1;
+      if (check.quantity === 0) {
+        check.quantity -= 1;
+        const updatedItems = cartItems.filter(
+          (item) => item.productId !== check.productId,
+        );
+        // localStorage.setItem("cartItems", JSON.stringify(updatedItems));
+        updateCartItems(updatedItems);
+      }
     }
+    // console.log(check);
   };
 
   return (
@@ -64,21 +72,32 @@ function CartMenu({ id, quantity, setCount, cartItems }) {
     </Box>
   );
 }
-export function Cart({ cartItems, products, count, setCount, setSearch }) {
-  if (cartItems.length === 0 || count === 0) {
-    return <p>Cart is empty</p>;
-  }
-  const cart = products.filter((product) => {
-    const newObj = cartItems.some((item) => item.productId === product.id);
-    return newObj;
-  });
-
-  const [items, setItems] = useState(cart);
-
+export function Cart({
+  cartItems,
+  products,
+  count,
+  setCount,
+  setSearch,
+  updateCart,
+}) {
   const navigate = useNavigate();
   useEffect(() => {
     setSearch("");
   }, []);
+  const [items, setItems] = useState([cartItems]);
+
+  const cart = products.filter((product) => {
+    const newObj = cartItems.some((item) => item.productId === product.id);
+
+    return newObj;
+  });
+  useEffect(() => {
+    setItems(cart);
+  }, [cartItems]);
+
+  if (cartItems.length === 0 || count === 0) {
+    return <p>Cart is empty</p>;
+  }
 
   const cartQuantity = (id) => {
     const check = cartItems.find((item) => item.productId === id);
@@ -95,7 +114,11 @@ export function Cart({ cartItems, products, count, setCount, setSearch }) {
   );
 
   const removeItemFromCart = (id, quantity) => {
-    setItems(items.filter((c) => c.id !== id));
+    const updatedItems = cartItems.filter((item) => item.productId !== id);
+    updateCart(updatedItems);
+
+    console.log(updatedItems);
+
     setCount((count) => count - quantity);
 
     const check = cartItems.find((item) => item.productId === id);
@@ -167,6 +190,7 @@ export function Cart({ cartItems, products, count, setCount, setSearch }) {
                     quantity={cartQuantity(item.id)}
                     setCount={setCount}
                     cartItems={cartItems}
+                    updateCartItems={updateCart}
                   ></CartMenu>
                 </CardActions>
               </Box>
