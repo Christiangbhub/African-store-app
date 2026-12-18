@@ -11,9 +11,65 @@ import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import Button from "@mui/material/Button";
+import { useState, useEffect } from "react";
+import IconButton from "@mui/material/IconButton";
+import Badge from "@mui/material/Badge";
+import { Link } from "react-router-dom";
 
 export function Checkout({ cartItems, products, count }) {
-  // console.log(cartItems);
+  const [checkoutCart, setCheckoutCart] = useState([cartItems]);
+  useEffect(() => {
+    const cart = products.filter((product) => {
+      const newObj = cartItems.some((item) => item.productId === product.id);
+
+      return newObj;
+    });
+    setCheckoutCart(cart);
+  }, [cartItems]);
+
+  const getQuantity = (id) => {
+    const found = cartItems.find((item) => item.productId === id);
+    return found !== undefined ? found.quantity : "";
+  };
+
+  const calculateSubTotal = () => {
+    let counter = 0;
+    checkoutCart.map((item) => {
+      counter += getQuantity(item.id) * item.price;
+    });
+    return counter;
+  };
+
+  const shippingFee = 10;
+  const taxes = 5;
+  const total =
+    Math.round(
+      (calculateSubTotal() + taxes + shippingFee + Number.EPSILON) * 100,
+    ) / 100;
+
+  const ItemsInCart = checkoutCart.map((item) => {
+    return (
+      <>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+          }}
+        >
+          <IconButton LinkComponent={Link} to="/cart">
+            <Badge color="secondary" badgeContent={getQuantity(item.id)}>
+              <img className="image_small" src={item.image_url} />
+            </Badge>
+          </IconButton>{" "}
+          <Typography variant="body">{item.name}</Typography>
+          <Typography variant="h6" sx={{ marginLeft: "auto" }}>
+            ${item.price * getQuantity(item.id)}
+          </Typography>
+        </Box>
+      </>
+    );
+  });
+
   return (
     <>
       <Box>
@@ -26,41 +82,41 @@ export function Checkout({ cartItems, products, count }) {
                   id="firstname"
                   label="First Name"
                   required
-                  variant="filled"
+                  variant="outlined"
                 />
                 <TextField
                   id="lastname"
                   label="Last Name"
                   required
-                  variant="filled"
+                  variant="outlined"
                 />
                 <TextField
                   id="email"
                   label="Email"
                   required
-                  variant="filled"
+                  variant="outlined"
                   fullWidth
                 />
                 <TextField
                   id="phone"
                   label="Phone Number"
                   required
-                  variant="filled"
+                  variant="outlined"
                   type="number"
                 />
-                <TextField id="city" label="City" required variant="filled" />
+                <TextField id="city" label="City" required variant="outlined" />
                 <TextField
                   id="postal"
                   label="Postal Code"
                   required
-                  variant="filled"
+                  variant="outlined"
                 />
                 <TextField
                   fullWidth
                   id="instructions"
                   label="Additional Instructions"
                   required
-                  variant="filled"
+                  variant="outlined"
                   multiline
                   rows={3}
                 />
@@ -85,29 +141,25 @@ export function Checkout({ cartItems, products, count }) {
           <Grid size={4} className="checkout-card">
             <Card>
               <Typography variant="h5">Checkout Cart</Typography>
-              <Box></Box>
-              <TextField
-                id="coupon"
-                label="Coupon code"
-                variant="filled"
-              ></TextField>
-              <Box>
+
+              {ItemsInCart}
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography variant="body">Subtotal</Typography>
-                <Typography variant="body">$0</Typography>
+                <Typography variant="body">${calculateSubTotal()}</Typography>
               </Box>
-              <Box>
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography variant="body">Shipping</Typography>
-                <Typography variant="body">$0</Typography>
+                <Typography variant="body">${shippingFee}</Typography>
               </Box>
-              <Box>
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography variant="body">Taxes</Typography>
-                <Typography variant="body">$0</Typography>
+                <Typography variant="body">${taxes}</Typography>
               </Box>
-              <Box>
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography variant="body">Total</Typography>
-                <Typography variant="body">$0</Typography>
+                <Typography variant="body">${total}</Typography>
               </Box>
-              <Button color="primary" variant="contained">
+              <Button fullWidth color="primary" variant="contained">
                 Continue to Payment
               </Button>
             </Card>

@@ -6,3 +6,7 @@ a {
 img {
   max-width: 100%;
 }
+
+.image_small {
+  width: 100px;
+}
