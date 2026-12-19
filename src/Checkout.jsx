@@ -17,7 +17,7 @@ import Badge from "@mui/material/Badge";
 import { Link } from "react-router-dom";
 
 export function Checkout({ cartItems, products, count }) {
-  const [checkoutCart, setCheckoutCart] = useState([cartItems]);
+  const [checkoutCart, setCheckoutCart] = useState(cartItems);
   useEffect(() => {
     const cart = products.filter((product) => {
       const newObj = cartItems.some((item) => item.productId === product.id);
@@ -28,24 +28,30 @@ export function Checkout({ cartItems, products, count }) {
   }, [cartItems]);
 
   const getQuantity = (id) => {
-    const found = cartItems.find((item) => item.productId === id);
-    return found !== undefined ? found.quantity : "";
+    const found = cartItems.find((item) => item.productId == id);
+    return found != undefined ? found.quantity : 0;
   };
-
   const calculateSubTotal = () => {
     let counter = 0;
-    checkoutCart.map((item) => {
-      counter += getQuantity(item.id) * item.price;
-    });
+    const arrayValues = checkoutCart.map(
+      (item) => getQuantity(item.id) * item.price,
+    );
+    counter = arrayValues.reduce((sum, item) => sum + item, 0);
     return counter;
   };
 
-  const shippingFee = 10;
-  const taxes = 5;
-  const total =
-    Math.round(
-      (calculateSubTotal() + taxes + shippingFee + Number.EPSILON) * 100,
-    ) / 100;
+  const [shippingFee, setShippingFee] = useState(10);
+
+  const total = calculateSubTotal();
+  const taxes = (total * 15) / 100;
+
+  const priorityShipping = () => {
+    setShippingFee(30);
+  };
+
+  const regularShipping = () => {
+    setShippingFee(10);
+  };
 
   const ItemsInCart = checkoutCart.map((item) => {
     return (
@@ -72,12 +78,12 @@ export function Checkout({ cartItems, products, count }) {
 
   return (
     <>
-      <Box>
+      <Box component="form">
         <Grid container sx={{ p: 1 }} spacing={1} className="grid_container">
           <Grid size={6} className="chekout-details">
             <Card>
               <Typography variant="h5">Payment and Shipping Details</Typography>
-              <Box component="form">
+              <Box>
                 <TextField
                   id="firstname"
                   label="First Name"
@@ -127,11 +133,13 @@ export function Checkout({ cartItems, products, count }) {
                       value="Priority"
                       control={<Radio />}
                       label="Priority"
+                      onChange={() => priorityShipping()}
                     />
                     <FormControlLabel
                       value="Regular"
                       control={<Radio />}
                       label="Regular"
+                      onChange={() => regularShipping()}
                     />
                   </RadioGroup>
                 </Box>
@@ -145,7 +153,7 @@ export function Checkout({ cartItems, products, count }) {
               {ItemsInCart}
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography variant="body">Subtotal</Typography>
-                <Typography variant="body">${calculateSubTotal()}</Typography>
+                <Typography variant="body">${total}</Typography>
               </Box>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography variant="body">Shipping</Typography>
@@ -153,13 +161,20 @@ export function Checkout({ cartItems, products, count }) {
               </Box>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography variant="body">Taxes</Typography>
-                <Typography variant="body">${taxes}</Typography>
+                <Typography variant="body">${taxes.toFixed(2)}</Typography>
               </Box>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography variant="body">Total</Typography>
-                <Typography variant="body">${total}</Typography>
+                <Typography variant="h5">
+                  ${(total + taxes + shippingFee).toFixed(2)}
+                </Typography>
               </Box>
-              <Button fullWidth color="primary" variant="contained">
+              <Button
+                type="submit"
+                fullWidth
+                color="primary"
+                variant="contained"
+              >
                 Continue to Payment
               </Button>
             </Card>
