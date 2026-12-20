@@ -76,9 +76,17 @@ export function Checkout({ cartItems, products, count }) {
     );
   });
 
+  const handleSubmitForm = (e) => {
+    e.preventDefault();
+
+    const formValues = new FormData(e.target);
+    const data = Object.fromEntries(formValues.entries());
+    console.log("form inputs: ", data);
+  };
+
   return (
     <>
-      <Box component="form">
+      <Box component="form" onSubmit={(e) => handleSubmitForm(e)}>
         <Grid container sx={{ p: 1 }} spacing={1} className="grid_container">
           <Grid size={6} className="chekout-details">
             <Card>
@@ -87,17 +95,20 @@ export function Checkout({ cartItems, products, count }) {
                 <TextField
                   id="firstname"
                   label="First Name"
+                  name="firstname"
                   required
                   variant="outlined"
                 />
                 <TextField
                   id="lastname"
+                  name="lastname"
                   label="Last Name"
                   required
                   variant="outlined"
                 />
                 <TextField
                   id="email"
+                  name="email"
                   label="Email"
                   required
                   variant="outlined"
@@ -105,30 +116,38 @@ export function Checkout({ cartItems, products, count }) {
                 />
                 <TextField
                   id="phone"
+                  name="phone"
                   label="Phone Number"
                   required
                   variant="outlined"
                   type="number"
                 />
-                <TextField id="city" label="City" required variant="outlined" />
+                <TextField
+                  name="city"
+                  id="city"
+                  label="City"
+                  required
+                  variant="outlined"
+                />
                 <TextField
                   id="postal"
+                  name="postal"
                   label="Postal Code"
                   required
                   variant="outlined"
                 />
                 <TextField
                   fullWidth
+                  name="instructions"
                   id="instructions"
                   label="Additional Instructions"
-                  required
                   variant="outlined"
                   multiline
                   rows={3}
                 />
                 <Box>
                   <Typography variant="h5">Delivery Type</Typography>
-                  <RadioGroup>
+                  <RadioGroup name="delivery-type" defaultValue="Regular">
                     <FormControlLabel
                       value="Priority"
                       control={<Radio />}
