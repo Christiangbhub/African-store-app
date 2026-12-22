@@ -15,9 +15,27 @@ import { useState, useEffect } from "react";
 import IconButton from "@mui/material/IconButton";
 import Badge from "@mui/material/Badge";
 import { Link } from "react-router-dom";
+import { Form, useForm, Controller } from "react-hook-form";
+import { display } from "@mui/system";
+
+const OrderSummary = ({ checkoutCart }) => {
+  console.log(checkoutCart);
+  return (
+    <Card>
+      <p>Order summary</p>
+      {checkoutCart.map((item) => {
+        <CardContent>
+          <p>{item.name}</p>
+          <p>{item.price}</p>
+        </CardContent>;
+      })}
+    </Card>
+  );
+};
 
 export function Checkout({ cartItems, products, count }) {
   const [checkoutCart, setCheckoutCart] = useState(cartItems);
+  const [hidden, setHidden] = useState(true);
   useEffect(() => {
     const cart = products.filter((product) => {
       const newObj = cartItems.some((item) => item.productId === product.id);
@@ -41,16 +59,19 @@ export function Checkout({ cartItems, products, count }) {
   };
 
   const [shippingFee, setShippingFee] = useState(10);
+  const [deliveryTypeValue, setDeliveryTypeValue] = useState("Regular");
 
   const total = calculateSubTotal();
   const taxes = (total * 15) / 100;
 
-  const priorityShipping = () => {
+  const priorityShipping = (e) => {
     setShippingFee(30);
+    setDeliveryTypeValue(e.target.value);
   };
 
-  const regularShipping = () => {
+  const regularShipping = (e) => {
     setShippingFee(10);
+    setDeliveryTypeValue(e.target.value);
   };
 
   const ItemsInCart = checkoutCart.map((item) => {
@@ -76,130 +97,214 @@ export function Checkout({ cartItems, products, count }) {
     );
   });
 
-  const handleSubmitForm = (e) => {
-    e.preventDefault();
-
-    const formValues = new FormData(e.target);
-    const data = Object.fromEntries(formValues.entries());
-    console.log("form inputs: ", data);
+  //formvalidation
+  const {
+    register,
+    handleSubmit,
+    trigger,
+    formState: { errors },
+    control,
+  } = useForm({
+    defaultValues: {
+      firstname: "",
+      lastname: "",
+      email: "",
+      phone: "",
+      postal: "",
+      city: "",
+      instructions: "",
+      delivery_type: "Regular",
+    },
+  });
+  const onSubmit = (data) => {
+    if (data) {
+      setHidden(false);
+    } else {
+      return;
+    }
   };
 
   return (
     <>
-      <Box component="form" onSubmit={(e) => handleSubmitForm(e)}>
-        <Grid container sx={{ p: 1 }} spacing={1} className="grid_container">
-          <Grid size={6} className="chekout-details">
-            <Card>
-              <Typography variant="h5">Payment and Shipping Details</Typography>
-              <Box>
-                <TextField
-                  id="firstname"
-                  label="First Name"
-                  name="firstname"
-                  required
-                  variant="outlined"
-                />
-                <TextField
-                  id="lastname"
-                  name="lastname"
-                  label="Last Name"
-                  required
-                  variant="outlined"
-                />
-                <TextField
-                  id="email"
-                  name="email"
-                  label="Email"
-                  required
-                  variant="outlined"
-                  fullWidth
-                />
-                <TextField
-                  id="phone"
-                  name="phone"
-                  label="Phone Number"
-                  required
-                  variant="outlined"
-                  type="number"
-                />
-                <TextField
-                  name="city"
-                  id="city"
-                  label="City"
-                  required
-                  variant="outlined"
-                />
-                <TextField
-                  id="postal"
-                  name="postal"
-                  label="Postal Code"
-                  required
-                  variant="outlined"
-                />
-                <TextField
-                  fullWidth
-                  name="instructions"
-                  id="instructions"
-                  label="Additional Instructions"
-                  variant="outlined"
-                  multiline
-                  rows={3}
-                />
-                <Box>
-                  <Typography variant="h5">Delivery Type</Typography>
-                  <RadioGroup name="delivery-type" defaultValue="Regular">
-                    <FormControlLabel
-                      value="Priority"
-                      control={<Radio />}
-                      label="Priority"
-                      onChange={() => priorityShipping()}
-                    />
-                    <FormControlLabel
-                      value="Regular"
-                      control={<Radio />}
-                      label="Regular"
-                      onChange={() => regularShipping()}
-                    />
-                  </RadioGroup>
-                </Box>
-              </Box>
-            </Card>
-          </Grid>
-          <Grid size={4} className="checkout-card">
-            <Card>
-              <Typography variant="h5">Checkout Cart</Typography>
-
-              {ItemsInCart}
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                <Typography variant="body">Subtotal</Typography>
-                <Typography variant="body">${total}</Typography>
-              </Box>
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                <Typography variant="body">Shipping</Typography>
-                <Typography variant="body">${shippingFee}</Typography>
-              </Box>
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                <Typography variant="body">Taxes</Typography>
-                <Typography variant="body">${taxes.toFixed(2)}</Typography>
-              </Box>
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                <Typography variant="body">Total</Typography>
+      {!hidden && <OrderSummary checkoutCart={checkoutCart} />}
+      {hidden && (
+        <Box component="form" onSubmit={handleSubmit(onSubmit)}>
+          <Grid container sx={{ p: 1 }} spacing={1} className="grid_container">
+            <Grid size={6} className="chekout-details">
+              <Card>
                 <Typography variant="h5">
-                  ${(total + taxes + shippingFee).toFixed(2)}
+                  Payment and Shipping Details
                 </Typography>
-              </Box>
-              <Button
-                type="submit"
-                fullWidth
-                color="primary"
-                variant="contained"
-              >
-                Continue to Payment
-              </Button>
-            </Card>
+                <Box>
+                  <TextField
+                    id="firstname"
+                    label="First Name"
+                    name="firstname"
+                    variant="outlined"
+                    {...register("firstname", {
+                      required: "Firstname is required",
+                      minLength: {
+                        value: 3,
+                        message: "Mininum characters is 3",
+                      },
+                      pattern: {
+                        value: /\w/i,
+                        message: "Invalid firstname",
+                      },
+                    })}
+                  />
+                  <p>{errors.firstname?.message}</p>
+                  <TextField
+                    id="lastname"
+                    name="lastname"
+                    label="Last Name"
+                    variant="outlined"
+                    {...register("lastname", {
+                      required: "Lastname is required",
+                      minLength: {
+                        value: 3,
+                        message: "Mininum characters is 3",
+                      },
+                      pattern: {
+                        value: /\w/i,
+                        message: "Invalid firstname",
+                      },
+                    })}
+                  />
+                  <p>{errors.lastname?.message}</p>
+                  <TextField
+                    id="email"
+                    name="email"
+                    label="Email"
+                    {...register("email", {
+                      required: "Email is required",
+                      pattern: {
+                        value: /^[A-Za-z0-9]+@[A-Za-z]+\.[A-Za-z]{2,}$/,
+                        message: "Invalid email",
+                      },
+                    })}
+                    variant="outlined"
+                    fullWidth
+                  />
+                  <p>{errors.email?.message}</p>
+                  <TextField
+                    id="phone"
+                    name="phone"
+                    {...register("phone", {
+                      required: "phone number is required",
+                      pattern: {
+                        value: /^[0-9]+\-*\s*[0-9]+\-*\s*[0-9]{4}$/,
+                        message: "Invalid phone number",
+                      },
+                      minLength: {
+                        value: 10,
+                        message: "Minimum length is 10",
+                      },
+                    })}
+                    label="Phone Number"
+                    variant="outlined"
+                    type="text"
+                  />
+                  <p>{errors.phone?.message}</p>
+                  <TextField
+                    name="city"
+                    id="city"
+                    {...register("city", {
+                      required: "City is required",
+                    })}
+                    label="City"
+                    variant="outlined"
+                  />
+                  <p>{errors.city?.message}</p>
+                  <TextField
+                    id="postal"
+                    name="postal"
+                    {...register("postal", {
+                      required: "postal code is required",
+                      pattern: {
+                        value: /^[A-Za-z]\d[A-Za-z]\s*\d[A-Za-z]\d$/,
+                        //M3N 2J7
+                        message: "Incorrect postal code format",
+                      },
+                    })}
+                    label="Postal Code"
+                    variant="outlined"
+                    onChange={(e) => console.log(e.target.value)}
+                  />
+                  <p>{errors.postal?.message}</p>
+                  <TextField
+                    fullWidth
+                    name="instructions"
+                    {...register("instructions")}
+                    id="instructions"
+                    label="Additional Instructions"
+                    variant="outlined"
+                    multiline
+                    rows={3}
+                  />
+                  <Box>
+                    <Typography variant="h5">Delivery Type</Typography>
+                    <Controller
+                      name="delivery_type"
+                      control={control}
+                      render={({ field }) => (
+                        <RadioGroup {...field}>
+                          <FormControlLabel
+                            value="Priority"
+                            control={<Radio />}
+                            label="Priority"
+                            onChange={(e) => priorityShipping(e)}
+                          />
+
+                          <FormControlLabel
+                            value="Regular"
+                            control={<Radio />}
+                            label="Regular"
+                            onChange={(e) => regularShipping(e)}
+                          />
+                        </RadioGroup>
+                      )}
+                    />
+                  </Box>
+                </Box>
+              </Card>
+            </Grid>
+            <Grid size={4} className="checkout-card">
+              <Card>
+                <Typography variant="h5">Checkout Cart</Typography>
+
+                {ItemsInCart}
+                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                  <Typography variant="body">Subtotal</Typography>
+                  <Typography variant="body">${total}</Typography>
+                </Box>
+                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                  <Typography variant="body">Shipping</Typography>
+                  <Typography variant="body">${shippingFee}</Typography>
+                </Box>
+                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                  <Typography variant="body">Taxes</Typography>
+                  <Typography variant="body">${taxes.toFixed(2)}</Typography>
+                </Box>
+                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                  <Typography variant="body">Total</Typography>
+                  <Typography variant="h5">
+                    ${(total + taxes + shippingFee).toFixed(2)}
+                  </Typography>
+                </Box>
+                <Button
+                  type="submit"
+                  fullWidth
+                  color="primary"
+                  variant="contained"
+                >
+                  Continue to Payment
+                </Button>
+              </Card>
+            </Grid>
           </Grid>
-        </Grid>
-      </Box>
+        </Box>
+      )}
     </>
   );
 }
