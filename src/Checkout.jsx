@@ -18,21 +18,6 @@ import { Link } from "react-router-dom";
 import { Form, useForm, Controller } from "react-hook-form";
 import { display } from "@mui/system";
 
-const OrderSummary = ({ checkoutCart }) => {
-  console.log(checkoutCart);
-  return (
-    <Card>
-      <p>Order summary</p>
-      {checkoutCart.map((item) => {
-        <CardContent>
-          <p>{item.name}</p>
-          <p>{item.price}</p>
-        </CardContent>;
-      })}
-    </Card>
-  );
-};
-
 export function Checkout({ cartItems, products, count }) {
   const [checkoutCart, setCheckoutCart] = useState(cartItems);
   const [hidden, setHidden] = useState(true);
@@ -123,7 +108,6 @@ export function Checkout({ cartItems, products, count }) {
       return;
     }
   };
-
   return (
     <>
       {!hidden && <OrderSummary checkoutCart={checkoutCart} />}
@@ -137,6 +121,7 @@ export function Checkout({ cartItems, products, count }) {
                 </Typography>
                 <Box>
                   <TextField
+                    error={errors.firstname ? true : false}
                     id="firstname"
                     label="First Name"
                     name="firstname"
@@ -152,9 +137,10 @@ export function Checkout({ cartItems, products, count }) {
                         message: "Invalid firstname",
                       },
                     })}
+                    helperText={errors.firstname?.message}
                   />
-                  <p>{errors.firstname?.message}</p>
                   <TextField
+                    error={errors.lastname ? true : false}
                     id="lastname"
                     name="lastname"
                     label="Last Name"
@@ -170,9 +156,10 @@ export function Checkout({ cartItems, products, count }) {
                         message: "Invalid firstname",
                       },
                     })}
+                    helperText={errors.lastname?.message}
                   />
-                  <p>{errors.lastname?.message}</p>
                   <TextField
+                    error={errors.email ? true : false}
                     id="email"
                     name="email"
                     label="Email"
@@ -185,9 +172,10 @@ export function Checkout({ cartItems, products, count }) {
                     })}
                     variant="outlined"
                     fullWidth
+                    helperText={errors.email?.message}
                   />
-                  <p>{errors.email?.message}</p>
                   <TextField
+                    error={errors.phone ? true : false}
                     id="phone"
                     name="phone"
                     {...register("phone", {
@@ -204,19 +192,22 @@ export function Checkout({ cartItems, products, count }) {
                     label="Phone Number"
                     variant="outlined"
                     type="text"
+                    helperText={errors.phone?.message}
                   />
-                  <p>{errors.phone?.message}</p>
                   <TextField
+                    error={errors.city ? true : false}
                     name="city"
                     id="city"
                     {...register("city", {
                       required: "City is required",
+                      pattern: { value: /[A-Za-z]+/, message: "Invalid city" },
                     })}
                     label="City"
                     variant="outlined"
+                    helperText={errors.city?.message}
                   />
-                  <p>{errors.city?.message}</p>
                   <TextField
+                    error={errors.postal ? true : false}
                     id="postal"
                     name="postal"
                     {...register("postal", {
@@ -229,9 +220,8 @@ export function Checkout({ cartItems, products, count }) {
                     })}
                     label="Postal Code"
                     variant="outlined"
-                    onChange={(e) => console.log(e.target.value)}
+                    helperText={errors.postal?.message}
                   />
-                  <p>{errors.postal?.message}</p>
                   <TextField
                     fullWidth
                     name="instructions"

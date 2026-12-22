@@ -20,6 +20,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
+import { useForm } from "react-hook-form";
 
 function Login({ loginStatus }) {
   const [email, setEmail] = useState("");
@@ -28,6 +29,33 @@ function Login({ loginStatus }) {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const filledPasswordId = React.useId();
+
+  //form validation
+  const {
+    register,
+    handleSubmit,
+    resetField,
+    formState: { errors },
+  } = useForm({
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+  const onSubmit = (data) => {
+    signInWithEmailAndPassword(auth, data.email, data.password)
+      .then((userCredential) => {
+        // Signed in
+        const user = userCredential.user;
+        navigate("/checkout");
+      })
+      .catch((error) => {
+        console.log(error.message);
+        setPassword("");
+        resetField("password");
+        setErrorMessage("Invalid email or password. Try again!");
+      });
+  };
 
   const handleClickShowPassword = () => setShowPassword((show) => !show);
   const handleMouseDownPassword = (event) => {
@@ -51,22 +79,6 @@ function Login({ loginStatus }) {
     </InputAdornment>
   );
 
-  function formHandler(e) {
-    e.preventDefault();
-    signInWithEmailAndPassword(auth, email, password)
-      .then((userCredential) => {
-        // Signed in
-        const user = userCredential.user;
-        navigate("/checkout");
-      })
-      .catch((error) => {
-        console.log(error.message);
-        setPassword("");
-        setErrorMessage("Invalid email or password. Try again!");
-      });
-  }
-  console.log("login status", loginStatus);
-
   return !loginStatus ? (
     <>
       <p>user is alreadly logged in</p>
@@ -76,7 +88,7 @@ function Login({ loginStatus }) {
       <p>Login</p>
 
       <Box
-        onSubmit={(e) => formHandler(e)}
+        onSubmit={handleSubmit(onSubmit)}
         sx={{
           display: "flex",
           justifyContent: "center",
@@ -94,13 +106,22 @@ function Login({ loginStatus }) {
           <CardContent>
             <FormControl fullWidth>
               <TextField
-                required={true}
+                error={errors.email ? true : false}
                 id="filled-basic"
                 label="Email"
                 variant="filled"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                // onChange={(e) => setEmail(e.target.value)}
                 name="email"
+                {...register("email", {
+                  required: "Email is required",
+                  pattern: {
+                    value: /^[A-Za-z0-9]+@[A-Za-z]+\.[A-Za-z]{2,}$/,
+                    message: "Invalid email",
+                  },
+                  onChange: (e) => setEmail(e.target.value),
+                })}
+                helperText={errors.email?.message}
               />
             </FormControl>
             <FormControl fullWidth sx={{ my: 1 }}>
@@ -108,13 +129,12 @@ function Login({ loginStatus }) {
                 Password
               </InputLabel>
               <FilledInput
-                required={true}
+                error={errors.password ? true : false}
                 placeholder="password"
                 name="password"
                 id={`${filledPasswordId}-input`}
                 type={showPassword ? "text" : "password"}
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
                 endAdornment={
                   <InputAdornment position="end">
                     <IconButton
@@ -132,9 +152,24 @@ function Login({ loginStatus }) {
                     </IconButton>
                   </InputAdornment>
                 }
+                {...register(
+                  "password",
+
+                  {
+                    required: "Password is required",
+                    minLength: {
+                      value: 6,
+                      message: "Password cannot be less than 6 characters",
+                    },
+                    onChange: (e) => setPassword(e.target.value),
+                  },
+                )}
               />
-              <p>{errorMessage}</p>{" "}
+              <FormHelperText error={errors.password ? true : false}>
+                {errors.password?.message}
+              </FormHelperText>
             </FormControl>
+            <p>{errorMessage}</p>
           </CardContent>
 
           <CardActions>
