@@ -76,6 +76,8 @@ export function Navbar({ count, setSearch, search }) {
     signOut(auth)
       .then(() => {
         console.log("user signed out");
+
+        navigate("/login");
         // Sign-out successful.
       })
       .catch((error) => {
@@ -118,7 +120,7 @@ export function Navbar({ count, setSearch, search }) {
           </DialogTitle>
           <DialogContent>
             <DialogContentText id="alert-dialog-description">
-              Thank you for shopping. See you next time!
+              Clicking yes will log you out of the store
             </DialogContentText>
           </DialogContent>
           <DialogActions>
@@ -173,7 +175,11 @@ export function Navbar({ count, setSearch, search }) {
                 </Typography>
               </MenuItem>
               <MenuItem>
-                <Typography variant="h6" onClick={() => setOpenState(true)}>
+                <Typography
+                  variant="h6"
+                  sx={{ cursor: "pointer" }}
+                  onClick={() => setOpenState(true)}
+                >
                   Logout
                 </Typography>
               </MenuItem>
@@ -219,7 +225,7 @@ export function Navbar({ count, setSearch, search }) {
             </Typography>
             <Typography
               variant="h6"
-              sx={{ display: { xs: "none", md: "flex" } }}
+              sx={{ display: { xs: "none", md: "flex" }, cursor: "pointer" }}
               onClick={() => setOpenState(true)}
             >
               Logout

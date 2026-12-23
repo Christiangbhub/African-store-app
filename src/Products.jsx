@@ -8,7 +8,76 @@ import Typography from "@mui/material/Typography";
 import CardMedia from "@mui/material/CardMedia";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import IconButton from "@mui/material/IconButton";
-function ProductBtn({ cartCount, id, setProductItems, productItems }) {
+import { auth, db } from "./backend/firebase.js";
+import {
+  collection,
+  addDoc,
+  getDoc,
+  updateDoc,
+  setDoc,
+} from "firebase/firestore";
+
+const userAddToCartdb = async (
+  productId,
+  productName,
+  productPrice,
+  productQuantity,
+) => {
+  const cart = {
+    productId: productId,
+    productName: productName,
+    productPrice: productPrice,
+    productQuantity: productQuantity,
+  };
+
+  //get user authentication
+  const user = auth.currentUser;
+
+  if (user) {
+    const uid = user.uid;
+
+    try {
+      const documentRef = await setDoc(
+        collection(db, "users", uid, "cart", productId),
+        cart,
+      );
+      console.log("document created: ", documentRef);
+    } catch (error) {
+      console.log(error);
+    }
+
+    console.log("user created a document");
+  } else {
+    console.log("user is not logged in");
+  }
+};
+
+const updateUserCart = async (quantity) => {
+  //get user authentication
+  const user = auth.currentUser;
+
+  if (user) {
+    const docRef = doc(db, "users", user.uid, "cart");
+
+    try {
+      await updateDoc(docRef, {
+        productQuantity: quantity,
+      });
+      console.log("user updated a document");
+    } catch (error) {
+      console.log(error);
+    }
+  } else {
+    console.log("user is not logged in");
+  }
+};
+function ProductBtn({
+  cartCount,
+  id,
+  setProductItems,
+  productItems,
+  products,
+}) {
   const starterCount = productItems.find((item) => item.productId === id);
   const [count, setCount] = useState(starterCount ? starterCount.quantity : 0); //each product has their own count
 
@@ -68,6 +137,9 @@ function ProductBtn({ cartCount, id, setProductItems, productItems }) {
   }
   function productDetailAdd() {
     const existingProduct = productItems.find((item) => item.productId === id);
+    const existingProductDetail = products.find(
+      (item) => item.id === existingProduct.productId,
+    );
 
     const product = {
       productId: id,
@@ -77,6 +149,12 @@ function ProductBtn({ cartCount, id, setProductItems, productItems }) {
     if (existingProduct !== undefined) {
       existingProduct.quantity += 1;
     } else {
+      userAddToCartdb(
+        existingProduct.productId,
+        existingProductDetail.name,
+        existingProductDetail.price,
+        existingProduct.quantity,
+      );
       setProductItems((oldCart) => {
         return [...oldCart, product];
       });
@@ -203,6 +281,7 @@ export function Products({
               id={product.id}
               setProductItems={updateCart}
               productItems={cart}
+              products={products}
             ></ProductBtn>
           </CardActions>
         </Card>

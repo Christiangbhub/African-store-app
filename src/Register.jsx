@@ -23,7 +23,7 @@ import Button from "@mui/material/Button";
 import CardHeader from "@mui/material/CardHeader";
 import Typography from "@mui/material/Typography";
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import Login from "./Login";
+import { useForm } from "react-hook-form";
 
 export function Register() {
   const [email, setEmail] = useState("");
@@ -43,8 +43,7 @@ export function Register() {
     event.preventDefault();
   };
 
-  const creatUser = (e) => {
-    e.preventDefault();
+  const creatUser = () => {
     createUserWithEmailAndPassword(auth, email, password)
       .then((userCredential) => {
         // Signed up
@@ -81,14 +80,30 @@ export function Register() {
     </InputAdornment>
   );
 
+  //form validation
+  const {
+    register,
+    handleSubmit,
+    resetField,
+    formState: { errors },
+  } = useForm({
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+  const onSubmit = (data) => {
+    creatUser();
+  };
+
   return (
     <>
       <p>Register page</p>
 
       <Box
         component="form"
-        autoComplete="on"
-        onSubmit={(e) => creatUser(e)}
+        autoComplete="off"
+        onSubmit={handleSubmit(onSubmit)}
         method="post"
         sx={{
           display: "flex",
@@ -103,13 +118,21 @@ export function Register() {
           <CardContent>
             <FormControl fullWidth={true}>
               <TextField
-                required
+                error={errors.email ? true : false}
                 id="filled-required"
                 label="Email"
                 variant="filled"
                 name="email"
+                {...register("email", {
+                  required: "Email is required",
+                  pattern: {
+                    value: /^[A-Za-z0-9]+@[A-Za-z]+\.[A-Za-z]{2,}$/,
+                    message: "Invalid email",
+                  },
+                  onChange: (e) => setEmail(e.target.value),
+                })}
+                helperText={errors.email?.message}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
               />
             </FormControl>
             <FormControl fullWidth={true} sx={{ my: 1 }}>
@@ -117,7 +140,6 @@ export function Register() {
                 Password
               </InputLabel>
               <FilledInput
-                required={true}
                 placeholder="password"
                 name="password"
                 id={`${filledPasswordId}-input`}
@@ -141,7 +163,22 @@ export function Register() {
                     </IconButton>
                   </InputAdornment>
                 }
+                {...register(
+                  "password",
+
+                  {
+                    required: "Password is required",
+                    minLength: {
+                      value: 6,
+                      message: "Password cannot be less than 6 characters",
+                    },
+                    onChange: (e) => setPassword(e.target.value),
+                  },
+                )}
               />
+              <FormHelperText error={errors.password ? true : false}>
+                {errors.password?.message}
+              </FormHelperText>
             </FormControl>
             <p>{errorMessage}</p>{" "}
           </CardContent>
