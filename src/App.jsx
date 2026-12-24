@@ -9,14 +9,26 @@ import Home from "./Home.jsx";
 import SignIn from "./Login.jsx";
 import Login from "./Login.jsx";
 import { Checkout } from "./Checkout.jsx";
-import { auth } from "./backend/firebase.js";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { Register } from "./Register.jsx";
 import { ProtectedRoute } from "./utils/ProtectedRoute.jsx";
+import { auth, db } from "./backend/firebase.js";
+import {
+  collection,
+  addDoc,
+  getDoc,
+  doc,
+  updateDoc,
+  setDoc,
+} from "firebase/firestore";
 
 function App() {
   const savedProducts = localStorage.getItem("cartItems");
   const savedCount = localStorage.getItem("cartCount");
+
+  //retrieve the usersproducts in cart from the db.
+  //lookup https://firebase.google.com/docs/firestore/query-data/get-data#get_all_documents_in_a_collection
+
   const [productsInCart, setProductsInCart] = useState(
     JSON.parse(savedProducts) || [],
   );
@@ -62,6 +74,49 @@ function App() {
       .error((error) => {
         console.log(error);
       });
+  };
+
+  const userAddToCartdb = async (cartData, productId) => {
+    //get user authentication
+    const user = auth.currentUser;
+
+    if (user) {
+      const uid = user.uid;
+
+      try {
+        const documentRef = await setDoc(
+          doc(db, `users/${uid}/cart/${productId}`),
+          cartData,
+        );
+        console.log("document created: ", documentRef);
+      } catch (error) {
+        console.log(error);
+      }
+    } else {
+      console.log("user is not logged in");
+    }
+  };
+
+  //update fields in an existing documunt
+  const updateUserCart = async (quantity, productId) => {
+    //get user authentication
+    const user = auth.currentUser;
+
+    if (user) {
+      const uid = user.uid;
+      const docRef = doc(db, `users/${uid}/cart/${productId}`);
+
+      try {
+        await updateDoc(docRef, {
+          quantity: quantity,
+        });
+        console.log("user updated a document");
+      } catch (error) {
+        console.log(error);
+      }
+    } else {
+      console.log("user is not logged in");
+    }
   };
 
   return (
@@ -119,6 +174,8 @@ function App() {
               cart={productsInCart}
               search={userSearch}
               setSearch={setUserSearch}
+              addToUserCart={userAddToCartdb}
+              updateToUserCart={updateUserCart}
             />
           }
         />
