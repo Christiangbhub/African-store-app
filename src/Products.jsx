@@ -8,6 +8,7 @@ import Typography from "@mui/material/Typography";
 import CardMedia from "@mui/material/CardMedia";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import IconButton from "@mui/material/IconButton";
+import Skeleton from "@mui/material/Skeleton";
 
 function ProductBtn({
   cartCount,
@@ -66,7 +67,6 @@ function ProductBtn({
   }
 
   function increment() {
-    cartCount((count) => count + 1); //set the totalcount use the previous value each time then add 1
     setCount(count + 1); //update the count value on later render
     productDetailAdd();
   }
@@ -124,6 +124,7 @@ export function Products({
   addToUserCart,
   updateToUserCart,
 }) {
+  const [loaded, setLoaded] = useState(false);
   //write logic to update the products list if search is not empty
   if (search !== "") {
     console.log(search);
@@ -161,10 +162,13 @@ export function Products({
             className="products"
             sx={{ maxWidth: 500, my: 5 }}
           >
+            {!loaded && <Skeleton variant="rectangular" height={100} />}
             <CardMedia
-              sx={{ height: 200 }}
+              component="img"
               image={product.image_url}
               title={product.name}
+              onLoad={() => setLoaded(true)}
+              sx={{ height: 100, display: loaded ? "block" : "none" }}
             />
             <Typography>{product.name}</Typography>
             <Typography>{product.type}</Typography>
@@ -203,10 +207,13 @@ export function Products({
           className="products"
           sx={{ flex: { md: "1 0 15em" } }}
         >
+          {!loaded && <Skeleton variant="rectangular" height={100} />}
           <CardMedia
-            sx={{ height: 300 }}
+            component="img"
             image={product.image_url}
             title={product.name}
+            onLoad={() => setLoaded(true)}
+            sx={{ height: 100, display: loaded ? "block" : "none" }}
           />
           <CardContent>
             <Typography variant="h5">{product.name}</Typography>

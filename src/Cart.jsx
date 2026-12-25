@@ -9,35 +9,39 @@ import CardMedia from "@mui/material/CardMedia";
 import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useNavigate } from "react-router-dom";
+import CircularProgress from "@mui/material/CircularProgress";
+import Skeleton from "@mui/material/Skeleton";
 
-function CartMenu({ id, quantity, setCount, cartItems, updateCartItems }) {
+function CartMenu({
+  id,
+  quantity,
+  cartItems,
+  updateCartItems,
+  updateToUserCartDb,
+  deleteUserCart,
+}) {
   //function to find cartQuantity
 
   const addCartQty = () => {
-    setCount((count) => count + 1);
-
-    const check = cartItems.find((item) => item.productId === id);
-
-    if (check !== undefined) {
-      check.quantity += 1;
-    }
+    updateCartItems(
+      cartItems.map((item) =>
+        item.productId === id ? { ...item, quantity: quantity + 1 } : item,
+      ),
+    );
+    updateToUserCartDb(quantity + 1, id);
   };
   const subtractCartQty = () => {
-    setCount((count) => count - 1);
-    const check = cartItems.find((item) => item.productId === id);
-
-    if (check !== undefined) {
-      check.quantity -= 1;
-      if (check.quantity === 0) {
-        check.quantity -= 1;
-        const updatedItems = cartItems.filter(
-          (item) => item.productId !== check.productId,
-        );
-        // localStorage.setItem("cartItems", JSON.stringify(updatedItems));
-        updateCartItems(updatedItems);
-      }
+    if (quantity === 1) {
+      updateCartItems(cartItems.filter((item) => item.productId !== id));
+      deleteUserCart(id);
+    } else {
+      updateCartItems(
+        cartItems.map((item) =>
+          item.productId === id ? { ...item, quantity: quantity - 1 } : item,
+        ),
+      );
+      updateToUserCartDb(quantity - 1, id);
     }
-    // console.log(check);
   };
 
   return (
@@ -79,7 +83,11 @@ export function Cart({
   setCount,
   setSearch,
   updateCart,
+  deleteCart,
+  updateUserCartDb,
+  isCartLoading,
 }) {
+  const [loaded, setLoaded] = useState(false);
   const navigate = useNavigate();
   useEffect(() => {
     setSearch("");
@@ -95,8 +103,12 @@ export function Cart({
     setItems(cart);
   }, [cartItems]);
 
-  if (cartItems.length === 0 || count === 0) {
-    return <p>Cart is empty</p>;
+  if (isCartLoading) {
+    return <CircularProgress />;
+  } else {
+    if (cartItems.length === 0 || count === 0) {
+      return <p>Cart is empty</p>;
+    }
   }
 
   const cartQuantity = (id) => {
@@ -119,13 +131,17 @@ export function Cart({
 
     console.log(updatedItems);
 
-    setCount((count) => count - quantity);
-
     const check = cartItems.find((item) => item.productId === id);
     if (check !== undefined) {
       check.quantity -= quantity;
+      updateUserCartDb(check.quantity, id);
     }
   };
+
+  function handleDeleteCart(id) {
+    removeItemFromCart(id, cartQuantity(id));
+    deleteCart(id);
+  }
 
   const display = items.map((item) => {
     if (cartQuantity(item.id) === 0) {
@@ -153,9 +169,7 @@ export function Cart({
                 edge="start"
                 color="inherit"
                 aria-label="delete-icon"
-                onClick={() =>
-                  removeItemFromCart(item.id, cartQuantity(item.id))
-                }
+                onClick={() => handleDeleteCart(item.id)}
               >
                 <DeleteIcon
                   sx={{
@@ -171,11 +185,14 @@ export function Cart({
               <Box
                 sx={{ maxWidth: { xs: "100%", md: "20rem" }, flex: "1 0 0" }}
               >
+                {!loaded && <Skeleton variant="rectangular" height={100} />}
                 <CardMedia
-                  sx={{ height: 200, width: "100%" }}
+                  component="img"
                   image={item.image_url}
                   title={item.name}
-                ></CardMedia>
+                  onLoad={() => setLoaded(true)}
+                  sx={{ height: 200, display: loaded ? "block" : "none" }}
+                />
               </Box>
               <Box>
                 <CardContent>
@@ -191,6 +208,8 @@ export function Cart({
                     setCount={setCount}
                     cartItems={cartItems}
                     updateCartItems={updateCart}
+                    updateToUserCartDb={updateUserCartDb}
+                    deleteUserCart={deleteCart}
                   ></CartMenu>
                 </CardActions>
               </Box>
