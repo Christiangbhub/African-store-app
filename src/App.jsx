@@ -24,17 +24,20 @@ import {
 } from "firebase/firestore";
 
 function App() {
-  const [userCartDb, setUserCartDb] = useState([]);
-  const cartCount = userCartDb.reduce((sum, item) => sum + item.quantity, 0);
+  const localStorageDb = JSON.parse(localStorage.getItem("cartItems"));
+  const [cart, setCart] = useState(
+    localStorageDb !== null ? localStorageDb : [],
+  );
+  const [userAuth, setUserAuth] = useState(false);
+
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const [userSearch, setUserSearch] = useState("");
   const [hideInput, setHideInput] = useState(false);
 
-  const [userAuth, setUserAuth] = useState(auth);
   const [isLoading, setIsLoading] = useState(true);
   const [isCartLoading, setIsCartLoading] = useState(true);
 
   //get data from db
-  const dataToArray = [];
   const getUserCartFromDb = async () => {
     const user = auth.currentUser;
 
@@ -44,7 +47,8 @@ function App() {
         const querySnapshot = await getDocs(
           collection(db, `users/${uid}/cart/`),
         );
-        setUserCartDb(querySnapshot.docs.map((doc) => doc.data()));
+        const dbArr = querySnapshot.docs.map((doc) => doc.data());
+        setCart(dbArr);
       } catch (error) {
         console.log(error);
       } finally {
@@ -56,24 +60,29 @@ function App() {
   };
 
   useEffect(() => {
+    localStorage.setItem("cartItems", JSON.stringify(cart));
+  }, [cart]);
+
+  useEffect(() => {
     //ovbserver. always watching for changes. if user is signed in or not
-    const unsubscribe = () => {
-      onAuthStateChanged(userAuth, () => {
-        if (userAuth.currentUser !== null) {
-          // User is signed in
-          console.log(userAuth.currentUser.email);
-          getUserCartFromDb();
-          setIsLoading(false);
-        } else {
-          // User is signed out
-          setUserCartDb([]);
-          setIsLoading(true);
-          setIsCartLoading(false);
-          console.log("No user is signed in");
-        }
-      });
-    };
-    return unsubscribe();
+    const unsubscribe = onAuthStateChanged(auth, () => {
+      console.log("observer is running");
+      if (auth.currentUser !== null) {
+        // User is signed in
+        setUserAuth(true);
+        console.log("user : ", auth.currentUser.email, "status: ", userAuth);
+        getUserCartFromDb();
+        setIsLoading(false);
+      } else {
+        // User is signed out
+        setUserAuth(false);
+        setIsLoading(true);
+        setIsCartLoading(false);
+        console.log("No user is signed in, status: ", userAuth);
+      }
+    });
+
+    return unsubscribe;
   }, []);
 
   const logout = (userAuth) => {
@@ -94,11 +103,8 @@ function App() {
       const uid = user.uid;
 
       try {
-        const documentRef = await setDoc(
-          doc(db, `users/${uid}/cart/${productId}`),
-          cartData,
-        );
-        console.log("document created: ", documentRef);
+        await setDoc(doc(db, `users/${uid}/cart/${productId}`), cartData);
+        console.log("document created");
       } catch (error) {
         console.log(error);
       }
@@ -120,7 +126,7 @@ function App() {
         await updateDoc(docRef, {
           quantity: quantity,
         });
-        console.log("user updated a document");
+        console.log("document updated");
       } catch (error) {
         console.log(error);
       }
@@ -147,7 +153,6 @@ function App() {
     }
   };
 
-  console.log("user cart: ", userCartDb);
   return (
     <>
       <Navbar
@@ -163,12 +168,12 @@ function App() {
           path="/cart"
           element={
             <Cart
-              cartItems={userCartDb}
+              cartItems={cart}
               products={products}
               count={cartCount}
               setSearch={setUserSearch}
               setInputStatus={setHideInput}
-              updateCart={setUserCartDb}
+              updateCart={setCart}
               deleteCart={deleteUserCart}
               updateUserCartDb={updateUserCart}
               isCartLoading={isCartLoading}
@@ -181,7 +186,7 @@ function App() {
             path="/checkout"
             element={
               <Checkout
-                cartItems={userCartDb}
+                cartItems={cart}
                 products={products}
                 count={cartCount}
               />
@@ -198,10 +203,11 @@ function App() {
           path="/products"
           element={
             <Products
+              userAuth={userAuth}
               products={products}
               countValue={cartCount}
-              updateCart={setUserCartDb}
-              cart={userCartDb}
+              updateCart={setCart}
+              cartItems={cart}
               count={cartCount}
               search={userSearch}
               setSearch={setUserSearch}

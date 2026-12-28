@@ -87,6 +87,7 @@ export function Cart({
   updateUserCartDb,
   isCartLoading,
 }) {
+  // console.log(cartItems);
   const [loaded, setLoaded] = useState(false);
   const navigate = useNavigate();
   useEffect(() => {

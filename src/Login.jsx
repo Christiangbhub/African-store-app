@@ -47,7 +47,7 @@ function Login({ loginStatus }) {
       .then((userCredential) => {
         // Signed in
         const user = userCredential.user;
-        navigate("/checkout");
+        navigate("/cart");
       })
       .catch((error) => {
         console.log(error.message);

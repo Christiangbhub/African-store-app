@@ -11,6 +11,7 @@ import IconButton from "@mui/material/IconButton";
 import Skeleton from "@mui/material/Skeleton";
 
 function ProductBtn({
+  auth,
   cartCount,
   id,
   setProductItems,
@@ -19,9 +20,8 @@ function ProductBtn({
   addToUserCartDb,
   updateToUserCartDb,
 }) {
-  const starterCount = productItems.find((item) => item.productId === id);
-  const [count, setCount] = useState(starterCount ? starterCount.quantity : 0); //each product has their own count
-
+  const starterCount = productItems.find((item) => item.productId === id) || 0;
+  const [count, setCount] = useState(starterCount ? starterCount.quantity : 0);
   const addToCartBtn = (
     <Button variant="contained" onClick={increment}>
       <Typography>Add to cart</Typography>
@@ -67,30 +67,39 @@ function ProductBtn({
   }
 
   function increment() {
-    setCount(count + 1); //update the count value on later render
+    setCount(count + 1);
     productDetailAdd();
   }
   function decrement() {
-    cartCount((count) => count - 1); //set the totalcount use the previous value each time then add 1
-    setCount(count - 1); //update the count value on later render
+    setCount(count - 1);
     productDetailSubtract();
   }
   function productDetailAdd() {
     const existingProduct = productItems.find((item) => item.productId === id);
-
     const product = {
       productId: id,
       quantity: count + 1,
     };
 
-    if (existingProduct !== undefined) {
-      updateToUserCartDb(existingProduct.quantity + 1, id);
-      existingProduct.quantity += 1;
-    } else {
+    if (auth) {
+      console.log("user auth  is : ", auth);
       addToUserCartDb(product, id);
-      setProductItems((oldCart) => {
-        return [...oldCart, product];
-      });
+    } else {
+      console.log("user auth is : ", auth);
+      if (existingProduct !== undefined) {
+        const newArr = productItems.map((item) => {
+          if (item.productId === existingProduct.productId) {
+            return {
+              ...item,
+              quantity: item.quantity + 1,
+            };
+          }
+          return item;
+        });
+        setProductItems(newArr);
+      } else {
+        setProductItems([...productItems, product]);
+      }
     }
   }
 
@@ -102,23 +111,43 @@ function ProductBtn({
       quantity: count - 1,
     };
 
-    if (existingProduct !== undefined) {
-      updateToUserCartDb(existingProduct.quantity - 1, id);
-      existingProduct.quantity -= 1;
-    } else {
+    if (auth) {
+      console.log("user auth  is : ", auth);
       addToUserCartDb(product, id);
-      setProductItems((oldCart) => {
-        return [...oldCart, product];
-      });
+    } else {
+      console.log("user auth is : ", auth);
+      if (existingProduct !== undefined) {
+        if (existingProduct.quantity === 1) {
+          const newArr = productItems.filter(
+            (item) => item.productId !== existingProduct.productId,
+          );
+
+          setProductItems(newArr);
+        } else {
+          const newArr = productItems.map((item) => {
+            if (item.productId === existingProduct.productId) {
+              return {
+                ...item,
+                quantity: item.quantity - 1,
+              };
+            }
+            return item;
+          });
+          setProductItems(newArr);
+        }
+      } else {
+        setProductItems([...productItems, product]);
+      }
     }
   }
 }
 
 export function Products({
+  userAuth,
   products,
   onAdd,
   updateCart,
-  cart,
+  cartItems,
   search,
   setSearch,
   addToUserCart,
@@ -131,7 +160,6 @@ export function Products({
     const userSearchProductList = products.filter((product) =>
       product.name.toLowerCase().includes(search.toLowerCase()),
     );
-    console.log(userSearchProductList);
 
     if (
       userSearchProductList === undefined ||
@@ -175,10 +203,11 @@ export function Products({
             <Typography>{product.availability}</Typography>
             <Typography>{product.price}</Typography>
             <ProductBtn
+              auth={userAuth}
               cartCount={onAdd}
               id={product.id}
               setProductItems={updateCart}
-              productItems={cart}
+              productItems={cartItems}
               addToUserCartDb={addToUserCart}
               updateToUserCartDb={updateToUserCart}
             ></ProductBtn>
@@ -223,10 +252,11 @@ export function Products({
           </CardContent>
           <CardActions>
             <ProductBtn
+              auth={userAuth}
               cartCount={onAdd}
               id={product.id}
               setProductItems={updateCart}
-              productItems={cart}
+              productItems={cartItems}
               products={products}
               addToUserCartDb={addToUserCart}
               updateToUserCartDb={updateToUserCart}
